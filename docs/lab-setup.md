@@ -24,3 +24,4 @@
 - kubectl : v1.37.2
 - kind : v0.33.0
 - Helm : v3.22.1
+| 2026-11-20 | Création du cluster kind | kind create cluster --name ebpf-lab --config infra/kind-config.yaml | 1 control-plane + 1 worker (RAM limitée) |
