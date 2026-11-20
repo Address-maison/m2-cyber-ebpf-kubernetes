@@ -18,3 +18,9 @@
 | 2026-11-20 | Clone du dépôt | git clone ... | Connecté en root au départ : refait sous l'utilisateur astou |
 | 2026-11-20 | Authentification GitHub | gh auth login | Erreur de droits sur ~/.config/gh : corrigé avec chown |
 | 2026-11-20 | Premier commit | git commit | Identité Git non configurée : git config --global user.name/email |
+| 2026-11-20 | Installation des outils | infra/install-tools.sh | Collage d'une commande coupée : refait en deux étapes |
+## 4. Versions des outils
+- Docker : 28.2.2
+- kubectl : v1.37.2
+- kind : v0.33.0
+- Helm : v3.22.1
