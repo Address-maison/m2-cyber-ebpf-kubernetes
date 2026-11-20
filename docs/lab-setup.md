@@ -2,7 +2,7 @@
 
 ## 1. Environnement
 - Machine : HP EliteBook, Windows + WSL2
-- Ubuntu : Ubuntu 22.04.5 LTS
+- Ubuntu : Ubuntu 22.04.5 LTS (jammy)
 - Noyau : 6.18.40.1-microsoft-standard-WSL2 (BTF présent : /sys/kernel/btf/vmlinux)
 - systemd : activé
 - Configuration WSL2 (.wslconfig) : memory=6GB, processors=4, swap=4GB
