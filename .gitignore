@@ -32,3 +32,11 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+cat >> .gitignore << 'EOF'
+
+# Secrets et acces au cluster : ne jamais commiter
+kubeconfig
+*.kubeconfig
+.env
+*.key
+*.pem
