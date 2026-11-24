@@ -1,0 +1,2 @@
+NAME    	NAMESPACE  	REVISION	UPDATED                                	STATUS  	CHART         	APP VERSION
+tetragon	kube-system	1       	2026-11-20 23:26:26.841158814 +0100 CET	deployed	tetragon-1.8.0	1.8.0      
