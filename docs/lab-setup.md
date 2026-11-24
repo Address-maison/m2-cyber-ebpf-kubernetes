@@ -26,3 +26,4 @@
 - Helm : v3.22.1
 - Tetragon : 1.8.0 (chart Helm tetragon-1.8.0)
 | 2026-11-20 | Création du cluster kind | kind create cluster --name ebpf-lab --config infra/kind-config.yaml | 1 control-plane + 1 worker (RAM limitée) |
+| 2026-11-20 | Appli cible | kubectl create deployment web --image=nginx -n demo | nginx provisoire, à remplacer par l'appli vulnérable choisie avec E2 |
