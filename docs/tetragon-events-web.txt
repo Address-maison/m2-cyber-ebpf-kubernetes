@@ -1,0 +1,5 @@
+# Extrait de tetra getevents -o compact après : kubectl exec -n demo deploy/web -- ls /
+🚀 process demo/web-5fc9f4bf66-jzvwf /proc/self/fd/6 init
+💥 exit    demo/web-5fc9f4bf66-jzvwf /proc/self/fd/6 init 0
+🚀 process demo/web-5fc9f4bf66-jzvwf /usr/bin/ls /
+💥 exit    demo/web-5fc9f4bf66-jzvwf /usr/bin/ls / 0
