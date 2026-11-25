@@ -31,6 +31,11 @@ Projet de groupe (3 étudiants) : détecter et bloquer des comportements malveil
    `kubectl create namespace demo`
    `kubectl create deployment web --image=nginx --replicas=1 -n demo`
    `kubectl expose deployment web --port=80 -n demo`
+   Puis l'appli vulnérable (lab isolé uniquement, ne jamais l'exposer) :
+   `docker build -t vuln-app:0.1 infra/vuln-app/`
+   `kind load docker-image vuln-app:0.1 --name ebpf-lab --nodes ebpf-lab-worker`
+   `kubectl apply -f infra/app/vuln-app.yaml`
+   Test : `kubectl port-forward -n demo svc/vuln-app 5000:5000`, puis `curl "http://localhost:5000/ping?host=127.0.0.1"`
 5. Installer Prometheus et Grafana (version allégée), sans interrompre la commande (elle peut durer plusieurs minutes) :
    `helm repo add prometheus-community https://prometheus-community.github.io/helm-charts`
    `helm repo update`

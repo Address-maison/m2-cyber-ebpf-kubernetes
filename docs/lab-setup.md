@@ -23,7 +23,7 @@
 | 2026-11-20 | Installation de Tetragon | helm install tetragon cilium/tetragon -n kube-system | Test validé : le ls dans le pod test apparaît dans tetra getevents (noyau WSL2 compatible) |
 | 2026-11-20 | Appli cible | kubectl create deployment web --image=nginx -n demo | nginx provisoire, à remplacer par l'appli vulnérable choisie avec E2. Tetragon voit /usr/bin/ls dans le pod web |
 | 2026-11-24 | Prometheus et Grafana | helm install monitoring prometheus-community/kube-prometheus-stack -f monitoring/values.yaml | Version allégée (sans Alertmanager ni node-exporter). Grafana OOMKilled avec une limite de 250 Mi : relevée à 512 Mi via helm upgrade. Ne pas interrompre l'upgrade (context canceled) |
-| 2026-11-24 | Appli vulnerable | docker build -t vuln-app:0.1 infra/vuln-app/ ; kind load docker-image vuln-app:0.1 --name ebpf-lab ; kubectl apply -f infra/app/vuln-app.yaml | Flask avec injection de commande volontaire (lab isole uniquement). kind load tres lent sur WSL2 (plusieurs minutes) : charger au moins le worker |
+| 2026-11-24 | Appli vulnerable | docker build -t vuln-app:0.1 infra/vuln-app/ ; kind load docker-image vuln-app:0.1 --name ebpf-lab ; kubectl apply -f infra/app/vuln-app.yaml | Flask avec injection de commande volontaire (lab isole uniquement). kind load tres lent sur WSL2 : charger au moins le worker. Tetragon voit sh -c ping puis ping |
 
 ## 4. Versions des outils
 - Docker : 28.2.2
