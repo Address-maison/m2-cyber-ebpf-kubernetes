@@ -1,0 +1,12 @@
+🚀 process demo/vuln-app-6b9f568b7-nxwn7 /proc/self/fd/7 init
+💥 exit    demo/vuln-app-6b9f568b7-nxwn7 /proc/self/fd/7 init 0
+🚀 process demo/vuln-app-6b9f568b7-nxwn7 /bin/bash 
+🚀 process demo/vuln-app-6b9f568b7-nxwn7 /usr/bin/cat /etc/shadow
+💥 exit    demo/vuln-app-6b9f568b7-nxwn7 /usr/bin/cat /etc/shadow 0
+🚀 process demo/vuln-app-6b9f568b7-nxwn7 /usr/bin/ls /var/run/secrets/kubernetes.io/serviceaccount/
+💥 exit    demo/vuln-app-6b9f568b7-nxwn7 /usr/bin/ls /var/run/secrets/kubernetes.io/serviceaccount/ 0
+🚀 process demo/vuln-app-6b9f568b7-nxwn7 /usr/bin/cat /var/run/secrets/kubernetes.io/serviceaccount/token
+💥 exit    demo/vuln-app-6b9f568b7-nxwn7 /usr/bin/cat /var/run/secrets/kubernetes.io/serviceaccount/token 0
+🚀 process demo/vuln-app-6b9f568b7-nxwn7 /usr/bin/head "-c 20"
+💥 exit    demo/vuln-app-6b9f568b7-nxwn7 /usr/bin/head "-c 20" 0
+💥 exit    demo/vuln-app-6b9f568b7-nxwn7 /bin/bash  0
