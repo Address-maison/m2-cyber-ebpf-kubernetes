@@ -1,0 +1,10 @@
+🚀 process demo/vuln-app-6b9f568b7-nxwn7 /proc/self/fd/7 init
+💥 exit    demo/vuln-app-6b9f568b7-nxwn7 /proc/self/fd/7 init 0
+🚀 process demo/vuln-app-6b9f568b7-nxwn7 /bin/bash 
+🚀 process demo/vuln-app-6b9f568b7-nxwn7 /usr/bin/id 
+💥 exit    demo/vuln-app-6b9f568b7-nxwn7 /usr/bin/id  0
+🚀 process demo/vuln-app-6b9f568b7-nxwn7 /usr/bin/hostname 
+💥 exit    demo/vuln-app-6b9f568b7-nxwn7 /usr/bin/hostname  0
+🚀 process demo/vuln-app-6b9f568b7-nxwn7 /usr/bin/ls /
+💥 exit    demo/vuln-app-6b9f568b7-nxwn7 /usr/bin/ls / 0
+💥 exit    demo/vuln-app-6b9f568b7-nxwn7 /bin/bash  0
