@@ -5,10 +5,14 @@ Projet de groupe (3 étudiants) : détecter et bloquer des comportements malveil
 ## État d'avancement
 - [x] Lab : cluster kind, Tetragon, appli cible, Prometheus/Grafana
 - [ ] Scénarios d'attaque (lab isolé uniquement)
-- [ ] Règles de détection et faux positifs
-- [ ] Remédiation (blocage, quarantaine)
-- [ ] Benchmarks et comparaison Tetragon / Falco
+- [x] Règles de détection et contrôles bénins sur la cible E3
+- [x] Remédiation réversible en laboratoire (blocage et quarantaine)
+- [x] Benchmarks et comparaison Tetragon / Falco sur WSL2
 - [ ] Rapport et présentation
+
+## Contribution de Habib, étudiant 3
+
+Le [guide de reproduction E3](docs/e3/README.md) décrit les règles, les contrôles et les limites. Les [quinze séries](docs/e3/resultats/synthese.md) montrent une baisse de débit sur une charge qui crée un processus par requête. La [relecture du scénario 4](docs/scenarios/scenario-4-telechargement-tmp.md) distingue les événements observés des conclusions à confirmer.
 
 ## Prérequis
 - Ubuntu 22.04 (testé sous WSL2) avec noyau Linux 5.10 ou plus et BTF :

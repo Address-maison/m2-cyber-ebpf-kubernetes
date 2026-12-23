@@ -1,0 +1,6 @@
+2026-12-23T14:25:09.272166Z  shell applicatif sh  variation NPOST=0  OK
+2026-12-23T14:25:14.937864Z  Bash hors cible  variation NPOST=0  OK
+2026-12-23T14:25:20.278203Z  programme ordinaire  variation NPOST=0  OK
+2026-12-23T14:25:25.677061Z  Bash sur la cible  variation NPOST=1  OK
+2026-12-23T14:25:30.936534Z  ouverture du témoin  variation NPOST=1  OK
+2026-12-23T14:25:36.319870Z  programme local sous tmp  variation NPOST=1  OK

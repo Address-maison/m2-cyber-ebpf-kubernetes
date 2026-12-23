@@ -1,0 +1,41 @@
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicyNamespaced
+metadata:
+  name: e3-detection
+  namespace: demo
+spec:
+  podSelector:
+    matchLabels:
+      app: vuln-app
+  kprobes:
+    # Bash est un indicateur. Un shell applicatif sh -c ping est prévu.
+    - call: security_bprm_check
+      syscall: false
+      args:
+        - index: 0
+          type: linux_binprm
+      selectors:
+        - matchArgs:
+            - index: 0
+              operator: Equal
+              values: ["/bin/bash", "/usr/bin/bash"]
+        - matchArgs:
+            - index: 0
+              operator: Prefix
+              values: ["/tmp/"]
+    - call: security_file_open
+      syscall: false
+      args:
+        - index: 0
+          type: file
+      selectors:
+        - matchArgs:
+            - index: 0
+              operator: Equal
+              values: ["/etc/shadow", "/tmp/e3-temoin"]
+        - matchArgs:
+            - index: 0
+              operator: Prefix
+              values:
+                - "/var/run/secrets/kubernetes.io/serviceaccount/"
+                - "/run/secrets/kubernetes.io/serviceaccount/"

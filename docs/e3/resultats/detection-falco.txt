@@ -1,0 +1,6 @@
+2026-12-23T14:34:43.694582Z  shell applicatif sh  alertes=[]  OK
+2026-12-23T14:34:47.021996Z  Bash hors cible  alertes=[]  OK
+2026-12-23T14:34:50.324863Z  programme ordinaire  alertes=[]  OK
+2026-12-23T14:34:53.673842Z  Bash sur la cible  alertes=[('E3 Bash', 'vuln-app-e3')]  OK
+2026-12-23T14:34:56.975556Z  ouverture du témoin  alertes=[('E3 Fichier', 'vuln-app-e3')]  OK
+2026-12-23T14:35:00.305945Z  programme local sous tmp  alertes=[('E3 Temporaire', 'vuln-app-e3')]  OK

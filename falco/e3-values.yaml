@@ -1,0 +1,35 @@
+driver:
+  kind: modern_ebpf
+falcoctl:
+  artifact:
+    follow:
+      enabled: false
+falco:
+  json_output: true
+  rules_files:
+    - /etc/falco/rules.d
+  syslog_output:
+    enabled: false
+customRules:
+  e3.yaml: |-
+    - macro: e3_target
+      condition: (k8s.ns.name = demo and k8s.pod.name startswith "vuln-app-")
+    - rule: E3 Bash
+      desc: Exécution réussie de Bash dans la cible
+      condition: evt.type in (execve, execveat) and evt.dir=< and evt.failed=false and e3_target and proc.name = bash
+      output: "Bash pod=%k8s.pod.name binaire=%proc.exepath"
+      priority: NOTICE
+    - rule: E3 Fichier
+      desc: Ouverture d'un chemin surveillé, sans journaliser son contenu
+      condition: >
+        evt.type in (open, openat, openat2) and evt.dir=< and evt.failed=false and e3_target
+        and (fd.name in (/etc/shadow, /tmp/e3-temoin)
+        or fd.name startswith /var/run/secrets/kubernetes.io/serviceaccount/
+        or fd.name startswith /run/secrets/kubernetes.io/serviceaccount/)
+      output: "Ouverture pod=%k8s.pod.name chemin=%fd.name"
+      priority: WARNING
+    - rule: E3 Temporaire
+      desc: Exécution réussie sous /tmp
+      condition: evt.type in (execve, execveat) and evt.dir=< and evt.failed=false and e3_target and proc.exepath startswith /tmp/
+      output: "Temporaire pod=%k8s.pod.name binaire=%proc.exepath"
+      priority: WARNING

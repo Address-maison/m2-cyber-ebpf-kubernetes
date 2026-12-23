@@ -2,7 +2,7 @@
 
 - **Responsable** : Binta (E2)
 - **Relecteur** : Habib (E3)
-- **Technique MITRE** : T1105 (Ingress Tool Transfer), T1496 (Resource Hijacking). Identifiants à vérifier sur attack.mitre.org, matrice Containers.
+- **Référence MITRE ATT&CK** : [T1105, transfert d’outil](https://attack.mitre.org/techniques/T1105/) par analogie. [T1496, détournement de ressources](https://attack.mitre.org/techniques/T1496/), reste une hypothèse sans preuve dans cette trace.
 - **Cible** : pod `vuln-app`, namespace `demo`
 
 ## Objectif
@@ -31,8 +31,12 @@ Une chaîne de processus : téléchargement vers `/tmp`, `chmod +x` sur ce même
 Capture complète : `preuves/s4-events.txt`.
 - `/usr/local/bin/python3 -c "..."` : l'URL complète et le chemin `/tmp/payload` sont visibles en argument.
 - `/usr/bin/chmod "+x /tmp/payload"` : le chemin cible est en clair.
-- `/usr/bin/ls "-la /tmp/payload"` : confirmation des droits (`-rwxr-xr-x`).
-- Tentative d'exécution de `/tmp/payload` : échec (`exit 2`), le fichier n'étant pas un vrai binaire. Tetragon voit la tentative avant même de savoir si elle réussit.
+- `/usr/bin/ls "-la /tmp/payload"` se termine avec le code 0. La sortie de la commande et les permissions effectives ne figurent pas dans cette capture.
+- Les deux lignes de sortie de code 2 concernent `/bin/bash`. La tentative décrite dans le protocole n’est pas confirmée par un événement d’exécution de `/tmp/payload`. La capture ne suffit donc pas à établir le motif complet.
+
+### Relecture E3
+
+Les [événements d’origine](preuves/s4-events.txt) restent inchangés. Ils montrent les arguments de Python et de chmod ainsi que leurs sorties avec le code 0. Pour vérifier séparément la détection sous `/tmp`, le [test défensif E3](../../benchmarks/e3/detection.py) utilise une copie locale du programme inoffensif `true`. Ce test indépendant ne reconstitue pas les événements manquants de la session initiale.
 
 ## Remarques
 - La combinaison **téléchargement vers /tmp → chmod +x → exécution depuis /tmp** est un motif très reconnaissable, rarement légitime : bon candidat pour une règle simple et peu bruyante.

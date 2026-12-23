@@ -1,0 +1,117 @@
+# Cluster jetable E3 uniquement. Aucune entrée utilisateur exécutée.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: demo
+  labels:
+    lab: e3
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: vuln-app-e3
+  namespace: demo
+  labels:
+    app: vuln-app
+    lab: e3
+spec:
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: vuln-app
+      image: python:3.11-slim
+      imagePullPolicy: IfNotPresent
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: ["ALL"]
+        readOnlyRootFilesystem: true
+      volumeMounts:
+        - name: scratch
+          mountPath: /tmp
+      command: ["python", "-u", "-c"]
+      args:
+        - |
+          import http.server, pathlib, subprocess
+          pathlib.Path('/tmp/e3-temoin').write_text('fictif')
+          class Serveur(http.server.BaseHTTPRequestHandler):
+              def do_GET(self):
+                  if self.path != '/':
+                      self.send_error(404)
+                      return
+                  subprocess.run(['/usr/bin/true'], check=True)
+                  self.send_response(200)
+                  self.send_header('Content-Length', '2')
+                  self.end_headers()
+                  self.wfile.write(b'OK')
+              def log_message(self, *args):
+                  pass
+          http.server.HTTPServer(('', 5000), Serveur).serve_forever()
+      readinessProbe:
+        tcpSocket:
+          port: 5000
+        periodSeconds: 5
+      resources:
+        limits:
+          memory: 128Mi
+  volumes:
+    - name: scratch
+      emptyDir:
+        sizeLimit: 8Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: e3-http
+  namespace: demo
+spec:
+  selector:
+    lab: e3
+    app: vuln-app
+  ports:
+    - port: 5000
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: client-e3
+  namespace: demo
+  labels:
+    app: client
+    lab: e3
+spec:
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: client
+      image: python:3.11-slim
+      imagePullPolicy: IfNotPresent
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: ["ALL"]
+        readOnlyRootFilesystem: true
+      command: ["python", "-u", "-c"]
+      args:
+        - |
+          import http.server
+          class Temoin(http.server.BaseHTTPRequestHandler):
+              def do_GET(self):
+                  self.send_response(204)
+                  self.end_headers()
+          http.server.HTTPServer(('', 8081), Temoin).serve_forever()
+      readinessProbe:
+        tcpSocket:
+          port: 8081
+        periodSeconds: 5
+      resources:
+        limits:
+          memory: 128Mi

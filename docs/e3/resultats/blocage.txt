@@ -1,0 +1,3 @@
+Avant : témoin=autorisé, processus normal=OK
+Blocage : témoin=EACCES, processus normal=OK
+Rétablissement : témoin=autorisé, processus normal=OK

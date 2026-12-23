@@ -1,0 +1,3 @@
+Avant : entrée=ouvert, sortie=ouvert
+Quarantaine : entrée=expiration, sortie=expiration
+Rétablissement : entrée=ouvert, sortie=ouvert

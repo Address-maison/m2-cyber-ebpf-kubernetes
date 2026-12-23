@@ -1,0 +1,3 @@
+2026-12-23T14:25:27.682943440Z e3-detection security_bprm_check [{'linux_binprm_arg': {'path': '/usr/bin/bash', 'permission': '-rwxr-xr-x'}}] None
+2026-12-23T14:25:33.049492252Z e3-detection security_file_open [{'file_arg': {'path': '/tmp/e3-temoin', 'permission': '-rw-r--r--'}}] None
+2026-12-23T14:25:38.357538013Z e3-detection security_bprm_check [{'linux_binprm_arg': {'path': '/tmp/e3-true', 'permission': '-rwxr-xr-x'}}] None

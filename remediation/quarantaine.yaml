@@ -1,0 +1,13 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: e3-quarantaine
+  namespace: demo
+spec:
+  podSelector:
+    matchLabels:
+      app: vuln-app
+      e3-quarantaine: "oui"
+  policyTypes: [Ingress, Egress]
+  ingress: []
+  egress: []
