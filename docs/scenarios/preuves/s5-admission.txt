@@ -1,0 +1,8 @@
+2026-12-23T22:46:21+00:00 kind-semaine3-e3
+Cible d'Astou, mode privilégié demandé : False
+Cible d'Astou, volume hostPath déclaré : False
+Namespace de contrôle : controle-s5 | profil restricted:v1.32 | dry-run serveur
+Témoin conforme accepté en simulation.
+Refus confirmé par le serveur : Error from server (Forbidden): error when creating "STDIN": pods "temoin-s5" is forbidden: violates PodSecurity "restricted:v1.32": privileged (container "temoin" must not set securityContext.privileged=true), allowPrivilegeEscalation != false (container "temoin" must set securityContext.allowPrivilegeEscalation=false)
+Pods enregistrés après les deux demandes : 0.
+Aucune évasion exécutée. Aucun événement noyau du témoin à attribuer à Tetragon.

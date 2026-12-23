@@ -1,0 +1,26 @@
+2026-12-23T22:47:31Z
+Poste local E3
+6.6.87.2-microsoft-standard-WSL2
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+BTF : /sys/kernel/btf/vmlinux lisible
+Docker client 27.3.1 / serveur 27.3.1
+kind v0.27.0 go1.23.6 linux/amd64
+v3.17.3+ge4da497
+Client Version: v1.30.2
+Kustomize Version: v5.0.4-0.20230601165947-6ce0bf390ce3
+kind-semaine3-e3
+NAME                        STATUS   ROLES           AGE     VERSION
+semaine3-e3-control-plane   Ready    control-plane   3m23s   v1.32.2
+semaine3-e3-worker          Ready    <none>          3m6s    v1.32.2
+NAME                        READY   STATUS    RESTARTS   AGE
+bruit-e3                    1/1     Running   0          80s
+vuln-app-77bd59b77d-jgvqt   1/1     Running   0          86s
+NAME       TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
+vuln-app   ClusterIP   10.96.176.9   <none>        5000/TCP   86s
+GET / 200
+NAME    	NAMESPACE  	REVISION	UPDATED                                	STATUS  	CHART         	APP VERSION
+tetragon	kube-system	1       	2026-12-23 23:45:08.521274042 +0100 CET	deployed	tetragon-1.8.0	1.8.0
+tetragon-4j8bk                                      2/2     Running   0          2m25s
+tetragon-m7wn4                                      2/2     Running   0          2m25s
+tetragon-operator-56bfcd5dc8-xgd4h                  1/1     Running   0          2m25s
+Health Status: running
