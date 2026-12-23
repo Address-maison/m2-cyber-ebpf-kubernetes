@@ -7,33 +7,39 @@
 
 ## Objectif
 
-Vérifier si Kubernetes refuse une demande de pod privilégié avant le démarrage du conteneur. Le déploiement `demo/vuln-app` d’Astou est consulté en lecture seule. La simulation utilise un autre namespace, `controle-s5`, créé pour le test puis retiré. Aucun privilège supplémentaire n’est accordé à la cible.
+Vérifier quatre demandes liées au risque d’évasion avant le démarrage d’un conteneur. J’ai lu la configuration du pod d’Astou dans `demo` puis testé séparément les décisions du serveur d’API dans un namespace temporaire, `controle-s5`.
+
+**Résultat du 23 décembre 2026 à 23 h 04 UTC.** Le témoin conforme a été accepté en simulation, les quatre demandes non conformes ont été refusées et aucun pod témoin n’a été créé. L’exercice évalue l’admission Kubernetes. Aucune tentative d’évasion à l’exécution n’a été réalisée.
 
 ## Commande exécutée
 
-Depuis la racine du dépôt, après la [préparation du laboratoire](semaine3/README.md) :
+Le test s’exécute depuis la racine du dépôt après la [préparation du laboratoire](semaine3/README.md).
 
 ```bash
 python3 -u docs/scenarios/semaine3/controle-s5.py
 ```
 
-Le [script](semaine3/controle-s5.py) vérifie le contexte puis lit le manifeste du déploiement dans l’API Kubernetes. Il applique le profil [Restricted](https://kubernetes.io/docs/concepts/security/pod-security-standards/) en mode enforce au namespace de contrôle uniquement. Les deux requêtes passent par [le mode dry-run du serveur](https://kubernetes.io/docs/reference/using-api/api-concepts/#dry-run). Une image fictive et une barrière de planification complètent les précautions du test.
+Le [script Python](semaine3/controle-s5.py) vérifie le contexte `kind-semaine3-e3` et la réplique `vuln-app:0.1`. Il applique le profil [Restricted](https://kubernetes.io/docs/concepts/security/pod-security-standards/) en mode enforce au namespace de contrôle uniquement. Les cinq requêtes utilisent le [mode dry-run du serveur](https://kubernetes.io/docs/reference/using-api/api-concepts/#dry-run). Les témoins utilisent une image fictive sans commande, aucun point de montage et une barrière de planification.
 
-## Appels système attendus et point d’observation
+## Les quatre contrôles et leurs limites
 
-La demande est évaluée par le serveur d’API. Le résultat attendu est une décision d’admission. Aucun processus du pod témoin ne doit démarrer. Les appels `mount`, `setns` et les connexions à un socket local font partie du contexte de menace, mais ils ne sont ni provoqués ni mesurés ici. Aucun événement de ces types ne peut être attribué à un conteneur témoin qui n’a pas été créé.
+Le [journal du serveur et du script](preuves/s5-admission.txt) présente d’abord un témoin conforme accepté. Les quatre cas suivants doivent chacun recevoir un refus `Forbidden` mentionnant le profil `restricted:v1.32` et le motif attendu. Une erreur de droits ou de connexion ne suffit pas pour réussir le test.
 
-## Résultat attendu et résultat observé
+| Point demandé | Contrôle d’admission réalisé | Décision observée | Ce qui reste non testé |
+|---|---|---|---|
+| Pod privilégié | Demande non conforme au profil | Refus du mode privilégié et de l’absence de restriction explicite de l’élévation de privilèges | Démarrage d’un pod privilégié. Les deux motifs ne sont pas isolés. |
+| `mount` | Déclaration d’un volume hôte de type répertoire sur un chemin fictif | Refus du type de volume `hostPath` | Appel système de montage depuis un conteneur |
+| `nsenter` | Demande de partage de l’espace des processus de l’hôte | Refus du partage `hostPID` | Exécution de l’outil ou changement d’espace de noms |
+| Socket Docker | Déclaration d’un volume hôte de type socket sur un chemin fictif | Refus du type de volume `hostPath` | Présence ou accessibilité du vrai socket et connexion au moteur Docker |
 
-| Vérification | Attendu | Observé |
-|---|---|---|
-| Déploiement d’Astou | Lecture des attributs de sécurité | Aucun mode privilégié demandé et aucun volume hostPath déclaré |
-| Témoin conforme | Acceptation en simulation | Accepté |
-| Demande non conforme | Refus explicite par Pod Security | Forbidden. Le message cite le mode privilégié et l’exigence sur l’élévation de privilèges |
-| Pods témoins enregistrés | Aucun | 0 |
+Le répertoire et le socket ont déclenché la même interdiction de volume hôte. Le serveur a examiné les déclarations sans consulter les chemins. Ces deux refus ne démontrent donc aucune protection spécifique à Docker.
 
-La [sortie du test](preuves/s5-admission.txt) conserve les deux décisions et les motifs du refus. Le script distingue un rejet du profil de sécurité d’une erreur de connexion ou de droits. La demande rejetée présente deux motifs. Le test ne mesure pas leur effet séparément.
+## Appels système attendus et preuve collectée
 
-## Portée de la preuve
+Le scénario théorique concerne notamment `mount`, `setns` et `connect`. Ici, aucun processus témoin ne démarre. On attend donc zéro appel système de ces témoins. Les décisions du serveur d’API constituent la preuve disponible. Aucune alerte d’exécution Tetragon ou Falco n’est revendiquée.
 
-Cette simulation valide le contrôle d’admission du namespace temporaire. Elle ne permet pas de conclure que le namespace demo applique ce profil. Elle ne constitue ni une évasion du conteneur, ni une alerte d’exécution Tetragon ou Falco. Aucun accès au socket Docker, aucun montage et aucun changement d’espace de noms n’ont été réalisés.
+## Vérification de la cible et nettoyage
+
+Le pod `demo/vuln-app-77bd59b77d-jgvqt` ne demande ni le mode privilégié ni le partage des processus de l’hôte. Sa spécification ne déclare aucun volume `hostPath` ni point de montage nommé `docker.sock`. Cette lecture du manifeste ne détermine pas tous les accès possibles à l’exécution.
+
+Après les cinq demandes, le script a vérifié que la liste des pods témoins était vide. Il a supprimé `controle-s5` puis vérifié que le même pod cible était prêt et que sa spécification était inchangée. Les décisions observées s’appliquent au namespace temporaire. Elles ne démontrent pas que `demo` applique ce profil.

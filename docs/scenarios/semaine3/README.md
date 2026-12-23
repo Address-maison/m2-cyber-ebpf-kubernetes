@@ -5,7 +5,7 @@ Je suis parti de la branche `feat/scenarios-attaque` de Binta au commit `477f74c
 | Rôle d’E3 | Résultat et pièce à consulter | Suite prévue par le groupe |
 |---|---|---|
 | Relire les scénarios 3 et 4 de Binta | [Note de relecture](relecture-s3-s4.md) · S3 sans fiche et preuve vide, S4 relu avec des réserves | Binta complète les pièces manquantes de S3 et examine la réserve sur S4 |
-| Préparer le scénario 5 | [Contrôle des privilèges](../scenario-5-controle-des-privileges.md) · simulation à l’admission, aucun pod créé | Relecture par Astou |
+| Préparer le scénario 5 | [Contrôles d’admission](../scenario-5-controle-des-privileges.md) · 1 témoin accepté et 4 refus en simulation, aucun pod créé | Relecture par Astou |
 | Préparer le scénario 6 | [Modification de configuration](../scenario-6-modification-configuration.md) · fichier témoin modifié, restauré puis supprimé | Relecture par Binta |
 | Installer les agents à des moments distincts | [Tetragon](../preuves/semaine3-lab.txt), [Falco](../preuves/semaine3-falco.txt) et [retour à Tetragon](../preuves/semaine3-retour.txt) · deux agents prêts à chaque étape | Binta peut reproduire l’installation avec le guide ci-dessous |
 
@@ -146,6 +146,6 @@ Le [contrôle local](../preuves/semaine3-monitoring.txt) a porté sur 94 objets 
 
 ## 6. Points à vérifier en équipe
 
-- Astou peut contrôler les deux décisions opposées de S5 et l’absence de pod enregistré. Le refus concerne uniquement le namespace de contrôle.
+- Astou peut vérifier le témoin accepté et les quatre refus de S5, l’absence de pod enregistré et le nettoyage. Le répertoire et le socket fictifs déclenchent la même règle sur les volumes hôte.
 - Binta peut comparer la première et la dernière empreinte de S6, vérifier le changement intermédiaire et identifier le pod de bruit. La reproduction indépendante du laboratoire reste à sa charge.
 - La relecture de S3 reste ouverte. Aucune relecture par Astou ou Binta n’est présumée acquise.
