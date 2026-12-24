@@ -1,0 +1,2 @@
+date=20261224-230740 config=baseline run=2
+Mem:           5.8Gi       2.5Gi       111Mi        25Mi       3.2Gi       3.1Gi

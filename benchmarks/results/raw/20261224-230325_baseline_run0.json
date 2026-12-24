@@ -1,0 +1,1 @@
+{"rate_target":200,"reqs":12001,"reqs_per_s":200.01666666666668,"failed_rate":0,"dropped_measure":0,"dropped_total":0,"lat_avg_ms":1.0406229068410953,"lat_med_ms":0.747883,"lat_p95_ms":1.842026,"lat_p99_ms":4.385069,"lat_max_ms":117.616448}
