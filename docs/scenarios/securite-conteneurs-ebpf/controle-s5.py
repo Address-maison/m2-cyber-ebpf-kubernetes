@@ -1,9 +1,9 @@
-"""Semaine 3, E3. Simulation à l'admission sans déploiement des témoins."""
+"""Contrôle d’admission Kubernetes sans déploiement des témoins."""
 import json
 import subprocess
 from datetime import datetime, timezone
 
-CTX = "kind-semaine3-e3"
+CTX = "kind-securite-ebpf"
 NS = "controle-s5"
 
 
@@ -69,7 +69,7 @@ def essai(cas, motif=None):
 
 def main():
     if kube("config", "current-context") != CTX:
-        raise RuntimeError("Ce test exige le cluster local semaine3-e3")
+        raise RuntimeError("Ce test exige le cluster local securite-ebpf")
     if kube("get", "namespace", NS, "--ignore-not-found", "-o", "name"):
         raise RuntimeError("Le namespace de contrôle existe déjà. Arrêt sans modification.")
     print(datetime.now(timezone.utc).isoformat(timespec="seconds"), CTX)

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # S6 : modifier puis rétablir uniquement un fichier témoin neuf.
 set -euo pipefail
-ctx=kind-semaine3-e3
+ctx=kind-securite-ebpf
 [[ "$(kubectl config current-context)" == "$ctx" ]] || { echo "Contexte inattendu" >&2; exit 1; }
 k=(kubectl --context "$ctx" -n demo)
 pod=$("${k[@]}" get pod -l app=vuln-app -o jsonpath='{.items[0].metadata.name}')

@@ -7,11 +7,11 @@
 
 ## Objectif
 
-Montrer la différence entre le lancement d’un programme d’écriture et la preuve d’un changement de contenu. Le plan de semaine 3 permet de choisir une modification de binaire ou de configuration. L’essai utilise un fichier fictif `application.conf` créé dans un répertoire temporaire unique. Il laisse intacts le code Flask, les binaires et la configuration système.
+Montrer la différence entre le lancement d’un programme d’écriture et la preuve d’un changement de contenu. J’ai choisi de modifier une configuration parmi les deux options du scénario. L’essai utilise un fichier fictif `application.conf` créé dans un répertoire temporaire unique. Il laisse intacts le code Flask, les binaires et la configuration système.
 
 ## Commandes exécutées
 
-Depuis la racine du dépôt, suivre le [guide du lab](semaine3/README.md) pour préparer le pod de bruit. Dans le premier terminal, lire le flux Tetragon du nœud qui héberge la cible. La variable `agent` contient le nom de pod précédé de `pod/`.
+Depuis la racine du dépôt, suivre le [guide du lab](securite-conteneurs-ebpf/README.md) pour préparer le pod de bruit. Dans le premier terminal, lire le flux Tetragon du nœud qui héberge la cible. La variable `agent` contient le nom de pod précédé de `pod/`.
 
 ```bash
 kubectl -n kube-system exec -c tetragon "$agent" -- tetra getevents -o compact --color never --timestamps --namespace demo
@@ -22,10 +22,10 @@ Dans un second terminal relié au même cluster :
 ```bash
 kubectl -n demo exec "$target" -- ls /app/app.py
 kubectl -n demo exec bruit-e3 -- /bin/event-generator run '^helper\.ExecLs$'
-bash docs/scenarios/semaine3/config-s6.sh
+bash docs/scenarios/securite-conteneurs-ebpf/config-s6.sh
 ```
 
-Le [script exécuté](semaine3/config-s6.sh) utilise `mktemp` pour créer son répertoire. Il écrit successivement `couleur=bleu`, `couleur=vert`, puis `couleur=bleu` avec `tee`. Après chaque écriture, `sha256sum` et `cat` vérifient le fichier. Le script contrôle les empreintes, retire le témoin et vérifie que son répertoire a disparu. Le générateur Falco est limité à l’action bénigne [helper.ExecLs](https://github.com/falcosecurity/event-generator/blob/v0.13.0/events/helper/exec_ls.go) dans un pod distinct.
+Le [script exécuté](securite-conteneurs-ebpf/config-s6.sh) utilise `mktemp` pour créer son répertoire. Il écrit successivement `couleur=bleu`, `couleur=vert`, puis `couleur=bleu` avec `tee`. Après chaque écriture, `sha256sum` et `cat` vérifient le fichier. Le script contrôle les empreintes, retire le témoin et vérifie que son répertoire a disparu. Le générateur Falco est limité à l’action bénigne [helper.ExecLs](https://github.com/falcosecurity/event-generator/blob/v0.13.0/events/helper/exec_ls.go) dans un pod distinct.
 
 ## Appels système attendus
 

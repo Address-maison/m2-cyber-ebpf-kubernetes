@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Simulation sans privilèges sur le cluster local de la semaine 3.
+# Simulation sans privilèges sur le cluster local de sécurité des conteneurs.
 set -euo pipefail
-ctx=kind-semaine3-e3
+ctx=kind-securite-ebpf
 ns=simulation-s5
 rep=$(cd "$(dirname "$0")" && pwd)
 [[ "$(kubectl config current-context)" == "$ctx" ]] || { echo "Contexte inattendu" >&2; exit 1; }

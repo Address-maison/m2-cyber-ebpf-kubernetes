@@ -1,4 +1,6 @@
-# Semaine 3 — Laboratoire et scénarios d’Habib (E3)
+# Sécurité des conteneurs Kubernetes avec eBPF
+
+**Habib (E3)** — Laboratoire, contrôles d’isolation et intégrité des fichiers.
 
 Je suis parti de la branche `feat/scenarios-attaque` de Binta au commit `477f74c`. Les fiches gardent la structure des premiers scénarios du groupe. Les vérifications datent des 23 et 24 décembre 2026.
 
@@ -7,11 +9,11 @@ Je suis parti de la branche `feat/scenarios-attaque` de Binta au commit `477f74c
 | Relire les scénarios 3 et 4 de Binta | [Note de relecture](relecture-s3-s4.md) · S3 sans fiche et preuve vide, S4 relu avec des réserves | Binta complète les pièces manquantes de S3 et examine la réserve sur S4 |
 | Préparer le scénario 5 | [Fiche et limites](../scenario-5-controle-des-privileges.md) · 4 refus à l’admission puis 4 erreurs de permission sur des objets fictifs dans un pod distinct | Relecture par Astou |
 | Préparer le scénario 6 | [Modification de configuration](../scenario-6-modification-configuration.md) · fichier témoin modifié, restauré puis supprimé | Relecture par Binta |
-| Installer les agents à des moments distincts | [Tetragon](../preuves/semaine3-lab.txt), [Falco](../preuves/semaine3-falco.txt) et [retour à Tetragon](../preuves/semaine3-retour.txt) · deux agents prêts à chaque étape | Binta peut reproduire l’installation avec le guide ci-dessous |
+| Installer les agents à des moments distincts | [Tetragon](../preuves/environnement-kubernetes-tetragon.txt), [Falco](../preuves/verification-falco.txt) et [retour à Tetragon](../preuves/retablissement-tetragon.txt) · deux agents prêts à chaque étape | Binta peut reproduire l’installation avec le guide ci-dessous |
 
 ## 1. Ce que j’ai repris du laboratoire d’Astou
 
-J’ai repris [sa configuration kind](../../../infra/kind-config.yaml) et [son déploiement Flask](../../../infra/app/vuln-app.yaml) dans un cluster local distinct. Le [journal d’Astou](../../lab-setup.md) explique le choix d’un seul worker en plus du nœud de contrôle sous WSL2. La maquette initiale en prévoyait deux. Le nom `semaine3-e3` distingue cette reproduction du lab partagé.
+J’ai repris [sa configuration kind](../../../infra/kind-config.yaml) et [son déploiement Flask](../../../infra/app/vuln-app.yaml) dans un cluster local distinct. Le [journal d’Astou](../../lab-setup.md) explique le choix d’un seul worker en plus du nœud de contrôle sous WSL2. La maquette initiale en prévoyait deux. Le laboratoire de reproduction porte le nom `securite-ebpf`. Les journaux conservent les noms du cluster et des nœuds relevés pendant les essais.
 
 | Composant | Version ou observation sur le poste E3 |
 |---|---|
@@ -26,7 +28,7 @@ J’ai repris [sa configuration kind](../../../infra/kind-config.yaml) et [son d
 
 ## 2. Reproduire sur un cluster local neuf
 
-Utiliser Bash sous Linux avec Docker, kind, kubectl, Helm et Python 3. Les commandes partent de la racine du dépôt. Les scripts sont réservés au contexte `kind-semaine3-e3`. Si ce cluster est déjà présent, reprendre à la section 3 avec son fichier de configuration.
+Utiliser Bash sous Linux avec Docker, kind, kubectl, Helm et Python 3. Les commandes partent de la racine du dépôt. Les scripts sont réservés au contexte `kind-securite-ebpf`. Si ce cluster est déjà présent, reprendre à la section 3 avec son fichier de configuration.
 
 ```bash
 uname -r
@@ -35,12 +37,12 @@ docker version
 kind version
 helm version --short
 kubectl version --client
-export KUBECONFIG="$(mktemp -d)/semaine3.kubeconfig"
-kind create cluster --config infra/kind-config.yaml --name semaine3-e3 --wait 180s
+export KUBECONFIG="$(mktemp -d)/securite-ebpf.kubeconfig"
+kind create cluster --config infra/kind-config.yaml --name securite-ebpf --wait 180s
 kubectl wait --for=condition=Ready nodes --all --timeout=240s
 kubectl get nodes
-docker build --label semaine3.e3=lab -t vuln-app:0.1 infra/vuln-app/
-kind load docker-image vuln-app:0.1 --name semaine3-e3 --nodes semaine3-e3-worker
+docker build --label securite.ebpf=lab -t vuln-app:0.1 infra/vuln-app/
+kind load docker-image vuln-app:0.1 --name securite-ebpf --nodes securite-ebpf-worker
 kubectl create namespace demo
 kubectl apply -f infra/app/vuln-app.yaml
 kubectl rollout status -n demo deployment/vuln-app --timeout=150s
@@ -60,11 +62,13 @@ kubectl -n kube-system exec ds/tetragon -c tetragon -- tetra status
 
 ## 3. Lancer les contrôles avec Tetragon
 
-Dans chaque terminal, reprendre le contexte dédié. La première commande ci-dessous régénère une configuration locale temporaire à partir du cluster existant.
+Dans les deux terminaux, conserver le fichier KUBECONFIG dédié si son contexte est déjà `kind-securite-ebpf`. Pour un cluster neuf créé à la section 2, les commandes ci-dessous permettent aussi de régénérer ce fichier.
 
 ```bash
-export KUBECONFIG="$(mktemp -d)/semaine3.kubeconfig"
-kind get kubeconfig --name semaine3-e3 > "$KUBECONFIG"
+if [ "$(kubectl config current-context 2>/dev/null)" != kind-securite-ebpf ]; then
+  export KUBECONFIG="$(mktemp -d)/securite-ebpf.kubeconfig"
+  kind get kubeconfig --name securite-ebpf > "$KUBECONFIG"
+fi
 kubectl config current-context
 target=$(kubectl -n demo get pod -l app=vuln-app -o jsonpath='{.items[0].metadata.name}')
 ```
@@ -72,9 +76,9 @@ target=$(kubectl -n demo get pod -l app=vuln-app -o jsonpath='{.items[0].metadat
 **Premier terminal.** Le premier test de S5 contrôle [les décisions d’admission](../preuves/s5-admission.txt) sans démarrer de conteneur témoin. Le second lance un pod non privilégié et collecte [les traces de la simulation](../preuves/s5-simulation.txt) avant de le retirer. Le pod de bruit est ensuite utilisé pour S6.
 
 ```bash
-python3 -u docs/scenarios/semaine3/controle-s5.py
-bash docs/scenarios/semaine3/lancer-simulation-s5.sh
-kubectl create -f docs/scenarios/semaine3/bruit.yaml
+python3 -u docs/scenarios/securite-conteneurs-ebpf/controle-s5.py
+bash docs/scenarios/securite-conteneurs-ebpf/lancer-simulation-s5.sh
+kubectl create -f docs/scenarios/securite-conteneurs-ebpf/bruit.yaml
 kubectl wait -n demo --for=condition=Ready pod/bruit-e3 --timeout=150s
 kubectl exec -n demo bruit-e3 -- /bin/event-generator list '^helper\.ExecLs$'
 worker=$(kubectl -n demo get pod "$target" -o jsonpath='{.spec.nodeName}')
@@ -87,14 +91,14 @@ kubectl -n kube-system exec -c tetragon "$agent" -- tetra getevents -o compact -
 ```bash
 kubectl -n demo exec "$target" -- ls /app/app.py
 kubectl exec -n demo bruit-e3 -- /bin/event-generator run '^helper\.ExecLs$'
-bash docs/scenarios/semaine3/config-s6.sh
+bash docs/scenarios/securite-conteneurs-ebpf/config-s6.sh
 kubectl -n demo exec deploy/vuln-app -- python -c "import urllib.request; r=urllib.request.urlopen('http://127.0.0.1:5000/',timeout=3); print('GET /',r.status)"
 ```
 
 Attendre l’événement `rmdir` dans le premier terminal avant d’arrêter le flux par Ctrl+C. Comparer les noms des pods dans [les événements Tetragon](../preuves/s6-events.txt) avec [le bruit généré](../preuves/s6-bruit.txt) et [les empreintes du fichier](../preuves/s6-contenu.txt). Les noms et les heures changent à chaque reproduction. La capture publiée conserve les 16 lignes de processus de la minute 22 h 47 UTC. Les codes couleur et les espaces de fin de ligne ont été retirés des journaux.
 
 ```bash
-kubectl delete -f docs/scenarios/semaine3/bruit.yaml --wait=true --timeout=100s
+kubectl delete -f docs/scenarios/securite-conteneurs-ebpf/bruit.yaml --wait=true --timeout=100s
 ```
 
 ## 4. Vérifier Falco séparément, puis rétablir Tetragon
@@ -117,7 +121,7 @@ for pod in $(kubectl -n falco get pod -o name); do
 done
 ```
 
-Dans les [journaux des deux agents](../preuves/semaine3-falco.txt), Falco ouvre la source `syscall` avec la sonde modern BPF. Cette vérification porte sur la mise en service. Elle ne mesure pas un taux de détection. Le générateur de bruit de la section 3 s’exécute indépendamment de l’agent Falco.
+Dans les [journaux des deux agents](../preuves/verification-falco.txt), Falco ouvre la source `syscall` avec la sonde modern BPF. Cette vérification porte sur la mise en service. Elle ne mesure pas un taux de détection. Le générateur de bruit de la section 3 s’exécute indépendamment de l’agent Falco.
 
 ```bash
 helm uninstall falco -n falco --wait --timeout 180s
@@ -131,7 +135,7 @@ kubectl -n kube-system exec ds/tetragon -c tetragon -- tetra status
 kubectl -n demo get pod,svc
 ```
 
-[L’état final du laboratoire](../preuves/semaine3-retour.txt) montre deux agents Tetragon disponibles et une réplique de l’application prête.
+[L’état final du laboratoire](../preuves/retablissement-tetragon.txt) montre deux agents Tetragon disponibles et une réplique de l’application prête.
 
 ## 5. Vérifier la configuration de supervision d’Astou
 
@@ -143,7 +147,7 @@ helm template monitoring prometheus-community/kube-prometheus-stack \
   | grep -E '^kind: (Prometheus|Alertmanager|Deployment|DaemonSet)$|^  name: .*grafana$|retention:|memory: (512Mi|800Mi)'
 ```
 
-Le [contrôle local](../preuves/semaine3-monitoring.txt) a porté sur 94 objets rendus en mémoire. La rétention de Prometheus vaut deux jours et sa limite mémoire vaut 800 Mi. Grafana est limité à 512 Mi. Aucun objet Alertmanager ni DaemonSet node-exporter n’est déployé par ce rendu. Des objets PrometheusRule font encore référence à node-exporter. Aucune disponibilité de Grafana n’a été mesurée sur le poste E3.
+Le [contrôle local](../preuves/rendu-helm-prometheus-grafana.txt) a porté sur 94 objets rendus en mémoire. La rétention de Prometheus vaut deux jours et sa limite mémoire vaut 800 Mi. Grafana est limité à 512 Mi. Aucun objet Alertmanager ni DaemonSet node-exporter n’est déployé par ce rendu. Des objets PrometheusRule font encore référence à node-exporter. Aucune disponibilité de Grafana n’a été mesurée sur le poste E3.
 
 ## 6. Points à vérifier en équipe
 

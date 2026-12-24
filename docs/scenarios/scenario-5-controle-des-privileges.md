@@ -3,7 +3,7 @@
 - **Responsable** — Habib (E3)
 - **Relectrice prévue** — Astou (E1)
 - **Référence MITRE ATT&CK** — [T1611, Escape to Host](https://attack.mitre.org/techniques/T1611/), objectif de menace associé à l’étude.
-- **Périmètre** — contrôle à l’admission, puis simulation d’un échec dans un pod non privilégié du laboratoire de semaine 3.
+- **Périmètre** — contrôle à l’admission, puis simulation d’un échec dans un pod non privilégié du laboratoire Kubernetes.
 
 ## Objectif
 
@@ -13,13 +13,13 @@ Distinguer un refus avant le démarrage d’un pod d’un refus de permission pe
 
 ## 1. Contrôle avant démarrage
 
-Le test s’exécute depuis la racine du dépôt après la [préparation du laboratoire](semaine3/README.md).
+Le test s’exécute depuis la racine du dépôt après la [préparation du laboratoire](securite-conteneurs-ebpf/README.md).
 
 ```bash
-python3 -u docs/scenarios/semaine3/controle-s5.py
+python3 -u docs/scenarios/securite-conteneurs-ebpf/controle-s5.py
 ```
 
-Le [script Python](semaine3/controle-s5.py) vérifie le contexte `kind-semaine3-e3` et la réplique `vuln-app:0.1`. Il applique le profil [Restricted](https://kubernetes.io/docs/concepts/security/pod-security-standards/) en mode enforce au namespace de contrôle uniquement. Les cinq requêtes utilisent le [mode dry-run du serveur](https://kubernetes.io/docs/reference/using-api/api-concepts/#dry-run). Les témoins utilisent une image fictive sans commande, aucun point de montage et une barrière de planification.
+Le [script Python](securite-conteneurs-ebpf/controle-s5.py) vérifie le contexte `kind-securite-ebpf` et la réplique `vuln-app:0.1`. Il applique le profil [Restricted](https://kubernetes.io/docs/concepts/security/pod-security-standards/) en mode enforce au namespace de contrôle uniquement. Les cinq requêtes utilisent le [mode dry-run du serveur](https://kubernetes.io/docs/reference/using-api/api-concepts/#dry-run). Les témoins utilisent une image fictive sans commande, aucun point de montage et une barrière de planification.
 
 ### Les quatre contrôles et leurs limites
 
@@ -46,17 +46,17 @@ Après les cinq demandes, le script a vérifié que la liste des pods témoins �
 
 ## 2. Simulation d’une tentative qui échoue dans un pod
 
-Le 24 décembre 2026, j’ai lancé un [pod temporaire non privilégié](semaine3/pod-simulation-s5.yaml) dans le namespace `simulation-s5`. Il utilise Python dans l’image locale d’Astou, sans démarrer le service Flask. Le processus s’exécute sous l’UID 10001, sans capacité Linux supplémentaire, sans jeton de compte de service et sans volume de l’hôte. Le programme utilise un volume temporaire en mémoire.
+Le 24 décembre 2026, j’ai lancé un [pod temporaire non privilégié](securite-conteneurs-ebpf/pod-simulation-s5.yaml) dans le namespace `simulation-s5`. Il utilise Python dans l’image locale d’Astou, sans démarrer le service Flask. Le processus s’exécute sous l’UID 10001, sans capacité Linux supplémentaire, sans jeton de compte de service et sans volume de l’hôte. Le programme utilise un volume temporaire en mémoire.
 
 ### Reproduction dans le laboratoire
 
-Depuis la racine du dépôt, avec le contexte `kind-semaine3-e3`, Tetragon actif et l’image `vuln-app:0.1` déjà chargée sur le worker, lancer la commande suivante.
+Depuis la racine du dépôt, avec le contexte `kind-securite-ebpf`, Tetragon actif et l’image `vuln-app:0.1` déjà chargée sur le worker, lancer la commande suivante.
 
 ```bash
-bash docs/scenarios/semaine3/lancer-simulation-s5.sh
+bash docs/scenarios/securite-conteneurs-ebpf/lancer-simulation-s5.sh
 ```
 
-Le [lanceur](semaine3/lancer-simulation-s5.sh) s’arrête si le namespace existe déjà. Il crée son propre namespace, lance la capture sur le même nœud que le pod, exécute le [simulateur](semaine3/simulation-s5.py) puis supprime les ressources de test. Chaque cas est un processus Python distinct.
+Le [lanceur](securite-conteneurs-ebpf/lancer-simulation-s5.sh) s’arrête si le namespace existe déjà. Il crée son propre namespace, lance la capture sur le même nœud que le pod, exécute le [simulateur](securite-conteneurs-ebpf/simulation-s5.py) puis supprime les ressources de test. Chaque cas est un processus Python distinct.
 
 ### Ce qui a réellement échoué
 

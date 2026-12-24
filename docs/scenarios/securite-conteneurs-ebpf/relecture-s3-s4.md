@@ -1,6 +1,6 @@
 # Relecture des scénarios 3 et 4 de Binta
 
-Habib (E3) · semaine 3 · branche `feat/scenarios-attaque` au commit `477f74c`
+Habib (E3) — Relecture des preuves sur la branche `feat/scenarios-attaque` au commit `477f74c`
 
 J’ai comparé les fiches disponibles aux captures du dépôt. Les constats ci-dessous concernent cette version et conservent les fichiers d’origine de Binta.
 
