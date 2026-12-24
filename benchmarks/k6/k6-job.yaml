@@ -1,0 +1,32 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: k6-web
+  namespace: demo
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 900
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: k6
+          image: grafana/k6:1.8.2
+          args: ["run", "/scripts/web-load.js"]
+          env:
+            - name: TARGET
+              value: "http://web.demo.svc.cluster.local"
+            - name: RATE
+              value: "200"
+          resources:
+            requests:
+              memory: 128Mi
+            limits:
+              memory: 384Mi
+          volumeMounts:
+            - name: script
+              mountPath: /scripts
+      volumes:
+        - name: script
+          configMap:
+            name: k6-script

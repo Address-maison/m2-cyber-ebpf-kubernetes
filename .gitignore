@@ -40,3 +40,4 @@ kubeconfig
 .env
 *.key
 *.pem
+benchmarks/results/raw/*_test_*
