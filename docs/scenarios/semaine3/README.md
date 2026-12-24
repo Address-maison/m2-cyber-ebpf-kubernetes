@@ -1,11 +1,11 @@
 # Semaine 3 — Laboratoire et scénarios d’Habib (E3)
 
-Je suis parti de la branche `feat/scenarios-attaque` de Binta au commit `477f74c`. Les fiches gardent la structure des premiers scénarios du groupe. Les vérifications datent du 23 décembre 2026.
+Je suis parti de la branche `feat/scenarios-attaque` de Binta au commit `477f74c`. Les fiches gardent la structure des premiers scénarios du groupe. Les vérifications datent des 23 et 24 décembre 2026.
 
 | Rôle d’E3 | Résultat et pièce à consulter | Suite prévue par le groupe |
 |---|---|---|
 | Relire les scénarios 3 et 4 de Binta | [Note de relecture](relecture-s3-s4.md) · S3 sans fiche et preuve vide, S4 relu avec des réserves | Binta complète les pièces manquantes de S3 et examine la réserve sur S4 |
-| Préparer le scénario 5 | [Contrôles d’admission](../scenario-5-controle-des-privileges.md) · 1 témoin accepté et 4 refus en simulation, aucun pod créé | Relecture par Astou |
+| Préparer le scénario 5 | [Fiche et limites](../scenario-5-controle-des-privileges.md) · 4 refus à l’admission puis 4 erreurs de permission sur des objets fictifs dans un pod distinct | Relecture par Astou |
 | Préparer le scénario 6 | [Modification de configuration](../scenario-6-modification-configuration.md) · fichier témoin modifié, restauré puis supprimé | Relecture par Binta |
 | Installer les agents à des moments distincts | [Tetragon](../preuves/semaine3-lab.txt), [Falco](../preuves/semaine3-falco.txt) et [retour à Tetragon](../preuves/semaine3-retour.txt) · deux agents prêts à chaque étape | Binta peut reproduire l’installation avec le guide ci-dessous |
 
@@ -69,10 +69,11 @@ kubectl config current-context
 target=$(kubectl -n demo get pod -l app=vuln-app -o jsonpath='{.items[0].metadata.name}')
 ```
 
-**Premier terminal.** Lancer S5 puis préparer le pod temporaire de bruit. La [preuve d’admission](../preuves/s5-admission.txt) se lit dans la réponse de Kubernetes. Aucun conteneur témoin ne démarre.
+**Premier terminal.** Le premier test de S5 contrôle [les décisions d’admission](../preuves/s5-admission.txt) sans démarrer de conteneur témoin. Le second lance un pod non privilégié et collecte [les traces de la simulation](../preuves/s5-simulation.txt) avant de le retirer. Le pod de bruit est ensuite utilisé pour S6.
 
 ```bash
 python3 -u docs/scenarios/semaine3/controle-s5.py
+bash docs/scenarios/semaine3/lancer-simulation-s5.sh
 kubectl create -f docs/scenarios/semaine3/bruit.yaml
 kubectl wait -n demo --for=condition=Ready pod/bruit-e3 --timeout=150s
 kubectl exec -n demo bruit-e3 -- /bin/event-generator list '^helper\.ExecLs$'
@@ -146,6 +147,6 @@ Le [contrôle local](../preuves/semaine3-monitoring.txt) a porté sur 94 objets 
 
 ## 6. Points à vérifier en équipe
 
-- Astou peut vérifier le témoin accepté et les quatre refus de S5, l’absence de pod enregistré et le nettoyage. Le répertoire et le socket fictifs déclenchent la même règle sur les volumes hôte.
+- Astou peut vérifier les quatre refus à l’admission et l’absence de pod enregistré dans `controle-s5`. Pour le second essai, elle peut rapprocher les messages EACCES des processus Python et vérifier la suppression du namespace `simulation-s5`.
 - Binta peut comparer la première et la dernière empreinte de S6, vérifier le changement intermédiaire et identifier le pod de bruit. La reproduction indépendante du laboratoire reste à sa charge.
 - La relecture de S3 reste ouverte. Aucune relecture par Astou ou Binta n’est présumée acquise.
