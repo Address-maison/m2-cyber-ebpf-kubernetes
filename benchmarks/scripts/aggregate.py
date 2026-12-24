@@ -68,3 +68,16 @@ if rows:
         w.writerows(rows)
     print()
     print("CSV écrit :", OUT)
+
+print()
+print("== Médiane des essais 1 et suivants (plus robuste aux pics) ==")
+print("%-14s %2s %10s %10s %10s" % ("config", "n", "p95 ms", "p99 ms", "max ms"))
+for config in sorted(by_config):
+    kept = [d for r, d in sorted(by_config[config].items()) if r != 0]
+    if not kept:
+        continue
+    print("%-14s %2d %10.2f %10.2f %10.1f" % (
+        config, len(kept),
+        statistics.median([d["lat_p95_ms"] for d in kept]),
+        statistics.median([d["lat_p99_ms"] for d in kept]),
+        statistics.median([d["lat_max_ms"] for d in kept])))
