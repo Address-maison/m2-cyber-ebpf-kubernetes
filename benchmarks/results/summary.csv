@@ -1,0 +1,2 @@
+config,n,reqs_per_s_mean,reqs_per_s_std,lat_avg_ms_mean,lat_avg_ms_std,lat_med_ms_mean,lat_med_ms_std,lat_p95_ms_mean,lat_p95_ms_std,lat_p99_ms_mean,lat_p99_ms_std,lat_max_ms_mean,lat_max_ms_std,dropped_measure_mean,dropped_measure_std,failed_rate_mean,failed_rate_std
+baseline,5,200.01666666666668,0.0,0.7511752439796677,0.6275865515057768,0.5748753999999999,0.49752354737469456,1.4052096,1.3229471389516287,3.4680353999999998,3.6992016736526137,46.407912,58.80896417587892,0,0.0,0,0.0
