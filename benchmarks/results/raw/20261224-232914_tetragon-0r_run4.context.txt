@@ -1,0 +1,2 @@
+date=20261224-232914 config=tetragon-0r run=4
+Mem:           5.8Gi       2.9Gi       131Mi        25Mi       2.8Gi       2.7Gi
