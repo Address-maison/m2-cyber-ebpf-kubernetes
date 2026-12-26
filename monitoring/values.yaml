@@ -1,0 +1,31 @@
+# kube-prometheus-stack allégé pour WSL2 (RAM limitée à ~6 Go)
+alertmanager:
+  enabled: false
+
+nodeExporter:
+  enabled: false
+
+kubeEtcd:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeProxy:
+  enabled: false
+
+prometheus:
+  prometheusSpec:
+    retention: 2d
+    resources:
+      requests:
+        memory: 400Mi
+      limits:
+        memory: 800Mi
+
+grafana:
+  resources:
+    requests:
+      memory: 200Mi
+    limits:
+      memory: 512Mi

@@ -1,0 +1,3 @@
+tetragon-lxnvr                                   2/2     Running   0               3d10h   172.20.0.2   ebpf-lab-worker          <none>           <none>
+tetragon-operator-d87d9b554-g792r                1/1     Running   0               3d10h   10.244.1.2   ebpf-lab-worker          <none>           <none>
+tetragon-t55c2                                   2/2     Running   0               3d10h   172.20.0.3   ebpf-lab-control-plane   <none>           <none>

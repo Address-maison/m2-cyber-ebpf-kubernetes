@@ -1,0 +1,3 @@
+# Extrait de tetra getevents -o compact après : kubectl exec test -- ls /etc
+🚀 process default/test /proc/self/fd/6 init
+🚀 process default/test /bin/ls /etc
