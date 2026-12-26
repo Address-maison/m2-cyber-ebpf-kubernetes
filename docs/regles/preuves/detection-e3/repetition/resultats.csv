@@ -1,0 +1,13 @@
+moteur,regle,positifs,detectes,manques,temoins,faux_positifs,taux_signal_pct,taux_fp_pct
+Tetragon,R1,0,0,0,33,3,ND,9.09
+Tetragon,R2,0,0,0,33,0,ND,0.0
+Tetragon,R3,0,0,0,33,0,ND,0.0
+Tetragon,R4,0,0,0,33,0,ND,0.0
+Tetragon,R5,6,6,0,27,0,100.0,0.0
+Tetragon,R6,9,9,0,24,0,100.0,0.0
+Falco,R1,0,0,0,33,3,ND,9.09
+Falco,R2,0,0,0,33,0,ND,0.0
+Falco,R3,0,0,0,33,0,ND,0.0
+Falco,R4,0,0,0,33,0,ND,0.0
+Falco,R5,6,6,0,27,0,100.0,0.0
+Falco,R6,9,9,0,24,0,100.0,0.0

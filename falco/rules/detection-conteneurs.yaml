@@ -1,0 +1,58 @@
+# Règles autonomes, sans dépendance aux macros du catalogue par défaut.
+- macro: e3_demo
+  condition: (container.id != host and k8s.ns.name = demo)
+
+- rule: E3 R5 Outil isolation
+  desc: Exécution réussie de l'un des deux outils suivis, même en mode information.
+  condition: >
+    evt.type in (execve, execveat) and evt.failed=false and e3_demo
+    and proc.exepath in (/usr/bin/mount, /bin/mount, /usr/bin/nsenter, /bin/nsenter)
+  output: >
+    Outil d'isolation (ns=%k8s.ns.name pod=%k8s.pod.name image=%container.image.repository
+    exe=%proc.exepath parent=%proc.pname pid=%proc.pid)
+  priority: NOTICE
+  tags: [e3, r5]
+
+- rule: E3 R5 Operation isolation
+  desc: Appel de montage ou changement d'espace de noms, à qualifier selon son résultat.
+  condition: evt.type in (mount, setns) and e3_demo
+  output: >
+    Operation a verifier (ns=%k8s.ns.name pod=%k8s.pod.name image=%container.image.repository
+    exe=%proc.exepath parent=%proc.pname appel=%evt.type resultat=%evt.res)
+  priority: WARNING
+  tags: [e3, r5]
+
+- rule: E3 R5 Socket moteur
+  desc: Connexion Unix au chemin du moteur lorsque le chemin est résolu.
+  condition: >
+    evt.type=connect and e3_demo and fd.type=unix
+    and fd.name in (/run/docker.sock, /var/run/docker.sock)
+  output: >
+    Socket du moteur (ns=%k8s.ns.name pod=%k8s.pod.name image=%container.image.repository
+    exe=%proc.exepath parent=%proc.pname chemin=%fd.name resultat=%evt.res)
+  priority: WARNING
+  tags: [e3, r5]
+
+- rule: E3 R5 Contexte privilegie
+  desc: Processus lancé dans un conteneur identifié comme privilégié.
+  condition: >
+    evt.type in (execve, execveat) and evt.failed=false
+    and e3_demo and container.privileged=true
+  output: >
+    Contexte privilegie (ns=%k8s.ns.name pod=%k8s.pod.name image=%container.image.repository
+    exe=%proc.exepath parent=%proc.pname)
+  priority: WARNING
+  tags: [e3, r5]
+
+- rule: E3 R6 Configuration
+  desc: Ouverture réussie du témoin de configuration en écriture.
+  condition: >
+    evt.type in (open, openat, openat2) and evt.is_open_write=true
+    and evt.failed=false and e3_demo and fd.name startswith /tmp/e3-s6.
+    and fd.name endswith /application.conf
+  output: >
+    Configuration ouverte en ecriture (ns=%k8s.ns.name pod=%k8s.pod.name
+    image=%container.image.repository exe=%proc.exepath parent=%proc.pname
+    fichier=%fd.name pid=%proc.pid)
+  priority: NOTICE
+  tags: [e3, r6]
