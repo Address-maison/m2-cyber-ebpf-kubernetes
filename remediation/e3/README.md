@@ -1,14 +1,14 @@
 # Remédiation en temps réel avec Tetragon
 
-**Habib · E3 · Semaines 5 et 6 · 27 décembre 2026**
+**Remédiation · E3 · Semaines 5 et 6**
 
-J’ai écrit un contrôleur en Go et des règles Tetragon pour tester quatre réponses dans un environnement Kubernetes jetable. Le programme traite au plus un incident par lancement. Le niveau est choisi avant l’écoute. Une alerte ne déclenche aucune escalade automatique vers la suppression.
+Un contrôleur en Go et deux règles Tetragon permettent de tester quatre réponses dans un environnement Kubernetes jetable. Le programme traite au plus un incident par lancement. Le niveau est choisi avant l’écoute. Une alerte ne déclenche aucune escalade automatique vers la suppression.
 
 [Rapport Word illustré](Rapport_E3_Remediation.docx) · [Procédure et retour arrière](PROCEDURE.md) · [Résultats bruts et journaux](preuves/)
 
 ## Semaine 5 — Règle R6 et faux positifs
 
-J’ai adapté la [règle R6](https://github.com/Address-maison/m2-cyber-ebpf-kubernetes/blob/9b5017c1ccb72fc9ff070591031a314f726d9a6e/tetragon/policies/scenario-6-ecriture-configuration.yaml) dans [observation.yaml](observation.yaml). Elle surveille le chemin exact `/tmp/e3-s6.lab/application.conf` sur la seule cible autorisée. [Le filtre](evenements.go) exige un retour positif de `vfs_write` et vérifie aussi l’identité du conteneur. Le noyau du laboratoire est en x86-64. La compatibilité du type de retour `long` avec `ssize_t` doit être revue pour un autre noyau.
+La règle R6 du [volet détection](https://github.com/Address-maison/m2-cyber-ebpf-kubernetes/pull/5) est adaptée au laboratoire dans [observation.yaml](observation.yaml). Elle surveille le chemin exact `/tmp/e3-s6.lab/application.conf` sur la seule cible autorisée. [Le filtre](evenements.go) exige un retour positif de `vfs_write` et vérifie aussi l’identité du conteneur. Le noyau du laboratoire est en x86-64. La compatibilité du type de retour `long` avec `ssize_t` doit être revue pour un autre noyau.
 
 | Cas, répété cinq fois | Actions | Détections retenues |
 |---|---:|---:|
@@ -35,7 +35,7 @@ Les essais utilisent des lectures et écritures bénignes. N2 utilise un déclen
 
 - **Noyau.** Tetragon applique le signal au moment où le filtre correspond. Le processus ciblé se termine. Un effet de l’appel système peut déjà avoir eu lieu. La règle reste active jusqu’à son retrait.
 - **Espace utilisateur.** Le programme attend l’événement, vérifie la cible puis agit via l’API Kubernetes. Le réseau ou l’API peuvent retarder cette réaction. Si l’identité change, le contrôleur abandonne l’action.
-- **Faux positif.** Une seule réplique peut devenir indisponible si on l’isole ou si on la supprime lors d’une mise à jour légitime. J’utilise l’alerte par défaut, un namespace dédié, un seul incident et un contrôle de disponibilité. La quarantaine peut être levée. La recréation ne récupère pas les données éphémères de l’ancien pod.
+- **Faux positif.** Une seule réplique peut devenir indisponible si on l’isole ou si on la supprime lors d’une mise à jour légitime. Le contrôleur privilégie l’alerte par défaut, limite chaque lancement à un seul incident dans un namespace dédié et vérifie la disponibilité lors des essais. La quarantaine peut être levée. La recréation ne récupère pas les données éphémères de l’ancien pod.
 
 ## Vérification hors cluster
 
