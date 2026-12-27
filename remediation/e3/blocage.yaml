@@ -1,0 +1,26 @@
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicyNamespaced
+metadata:
+  name: e3-blocage
+  namespace: e3-remediation
+spec:
+  podSelector:
+    matchLabels:
+      app: e3-cible
+      intervention: autorisee
+  kprobes:
+    - call: sys_openat
+      syscall: true
+      args:
+        - index: 1
+          type: string
+      selectors:
+        - matchBinaries:
+            - operator: In
+              values: ["/lecteur"]
+          matchArgs:
+            - index: 1
+              operator: Equal
+              values: ["/tmp/e3-blocage.txt"]
+          matchActions:
+            - action: Sigkill

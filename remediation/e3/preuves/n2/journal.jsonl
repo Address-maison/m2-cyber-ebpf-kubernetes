@@ -1,0 +1,4 @@
+{"Heure":"2026-12-27T17:51:02.545109749Z","Nom":"Lectures e3-temoin","Attendu":"0/0/0","Observe":"0/0/0"}
+{"Heure":"2026-12-27T17:51:04.430159464Z","Nom":"Lectures e3-cible-6f49677fb6-dxzpx","Attendu":"0/-9/0","Observe":"0/-9/0"}
+{"Heure":"2026-12-27T17:51:04.311236327Z","Politique":"e3-blocage","Action":"KPROBE_ACTION_SIGKILL","Fonction":"__x64_sys_openat","Programme":"/lecteur","Chemin":"/tmp/e3-blocage.txt","UID":"054ecd4c-8a12-4dce-9c35-135bb208f1d1","Conteneur":"containerd://c885b1e4aaf0a622ee803cf050529e8117e67ce4dde5a8a4242352710519bb37","Octets":0}
+{"Heure":"2026-12-27T17:51:11.138536399Z","Nom":"Service cible et temoin","Attendu":"200/200/200","Observe":"200/200/200"}

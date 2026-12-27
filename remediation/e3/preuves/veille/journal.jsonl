@@ -1,0 +1,2 @@
+{"Heure":"2026-12-27T17:53:26.95845962Z","Politique":"e3-ecriture","Action":"KPROBE_ACTION_POST","Fonction":"vfs_write","Programme":"/service","Chemin":"/tmp/e3-s6.lab/application.conf","UID":"4f9e88a6-eacf-4539-96c1-359d8d07d866","Conteneur":"containerd://579f41c7a8c16035488b259a665fdec80604d9908dfce9a5cdb7adf8ed1bbc96","Octets":13}
+{"Heure":"2026-12-27T17:53:31.524706323Z","Nom":"Label de quarantaine","Attendu":"actif","Observe":"actif"}

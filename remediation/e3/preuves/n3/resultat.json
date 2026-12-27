@@ -1,0 +1,59 @@
+{
+  "Mode": "n3",
+  "Essai": true,
+  "Debut": "2026-12-27T17:51:26.191094699Z",
+  "Fin": "2026-12-27T17:51:57.156422163Z",
+  "Lab": {
+    "Agent": "tetragon-4k7fq",
+    "Ref": {
+      "Nom": "e3-cible-6f49677fb6-dxzpx",
+      "UID": "054ecd4c-8a12-4dce-9c35-135bb208f1d1",
+      "Conteneur": "containerd://c885b1e4aaf0a622ee803cf050529e8117e67ce4dde5a8a4242352710519bb37",
+      "Image": "sha256:1c79e74514d14fed666606ff567f6e4cae1541d6c7505164560f4b8a03faece1",
+      "Noeud": "semaine3-e3-worker",
+      "IP": "10.244.1.11"
+    },
+    "Modes": {
+      "e3-ecriture": "TP_MODE_MONITOR_ONLY"
+    }
+  },
+  "Signaux": [
+    {
+      "Heure": "2026-12-27T17:51:34.185701167Z",
+      "Politique": "e3-ecriture",
+      "Action": "KPROBE_ACTION_POST",
+      "Fonction": "vfs_write",
+      "Programme": "/service",
+      "Chemin": "/tmp/e3-s6.lab/application.conf",
+      "UID": "054ecd4c-8a12-4dce-9c35-135bb208f1d1",
+      "Conteneur": "containerd://c885b1e4aaf0a622ee803cf050529e8117e67ce4dde5a8a4242352710519bb37",
+      "Octets": 13
+    }
+  ],
+  "Cas": [
+    {
+      "Heure": "2026-12-27T17:51:31.238663418Z",
+      "Nom": "Avant isolement",
+      "Attendu": "200/200/200",
+      "Observe": "200/200/200"
+    },
+    {
+      "Heure": "2026-12-27T17:51:34.204825645Z",
+      "Nom": "Ecriture cible",
+      "Attendu": "13",
+      "Observe": "13"
+    },
+    {
+      "Heure": "2026-12-27T17:51:48.032208854Z",
+      "Nom": "Pendant isolement",
+      "Attendu": "expiration/expiration/200",
+      "Observe": "expiration/expiration/200"
+    },
+    {
+      "Heure": "2026-12-27T17:51:57.136384402Z",
+      "Nom": "Apres levee",
+      "Attendu": "200/200/200",
+      "Observe": "200/200/200"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{"Heure":"2026-12-27T17:49:24.448049195Z","Nom":"Ecriture dans le pod temoin","Attendu":"13","Observe":"13"}
+{"Heure":"2026-12-27T17:49:25.42050226Z","Nom":"Ecriture cible","Attendu":"13","Observe":"13"}
+{"Heure":"2026-12-27T17:49:25.396849135Z","Politique":"e3-ecriture","Action":"KPROBE_ACTION_POST","Fonction":"vfs_write","Programme":"/service","Chemin":"/tmp/e3-s6.lab/application.conf","UID":"054ecd4c-8a12-4dce-9c35-135bb208f1d1","Conteneur":"containerd://c885b1e4aaf0a622ee803cf050529e8117e67ce4dde5a8a4242352710519bb37","Octets":13}
+{"Heure":"2026-12-27T17:49:27.111382347Z","Nom":"POST local et corps JSON","Attendu":"HTTP 200","Observe":"HTTP 200"}
+{"Heure":"2026-12-27T17:49:27.122784293Z","Nom":"Erreur HTTP 503","Attendu":"refuse","Observe":"refuse"}
+{"Heure":"2026-12-27T17:49:27.135598995Z","Nom":"Accuse HTTP 200 invalide","Attendu":"refuse","Observe":"refuse"}

@@ -1,0 +1,25 @@
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicyNamespaced
+metadata:
+  name: e3-ecriture
+  namespace: e3-remediation
+spec:
+  podSelector:
+    matchLabels:
+      app: e3-cible
+      intervention: autorisee
+  kprobes:
+    - call: vfs_write
+      syscall: false
+      return: true
+      returnArg:
+        index: 0
+        type: long
+      args:
+        - index: 0
+          type: file
+      selectors:
+        - matchArgs:
+            - index: 0
+              operator: Equal
+              values: ["/tmp/e3-s6.lab/application.conf"]

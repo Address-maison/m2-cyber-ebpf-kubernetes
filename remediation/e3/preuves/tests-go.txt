@@ -1,0 +1,133 @@
+=== RUN   TestFiltre
+=== RUN   TestFiltre/ecriture
+=== RUN   TestFiltre/hors_namespace
+=== RUN   TestFiltre/autre_pod
+=== RUN   TestFiltre/ancien_uid
+=== RUN   TestFiltre/autre_conteneur
+=== RUN   TestFiltre/avant_ecoute
+=== RUN   TestFiltre/perime
+=== RUN   TestFiltre/futur
+=== RUN   TestFiltre/argument_absent
+=== RUN   TestFiltre/voisin
+=== RUN   TestFiltre/ecriture_vide
+=== RUN   TestFiltre/ecriture_echouee
+=== RUN   TestFiltre/retour_absent
+=== RUN   TestFiltre/autre_sonde
+=== RUN   TestFiltre/politique_inconnue
+=== RUN   TestFiltre/action_inconnue
+--- PASS: TestFiltre (0.01s)
+    --- PASS: TestFiltre/ecriture (0.00s)
+    --- PASS: TestFiltre/hors_namespace (0.00s)
+    --- PASS: TestFiltre/autre_pod (0.00s)
+    --- PASS: TestFiltre/ancien_uid (0.00s)
+    --- PASS: TestFiltre/autre_conteneur (0.00s)
+    --- PASS: TestFiltre/avant_ecoute (0.00s)
+    --- PASS: TestFiltre/perime (0.00s)
+    --- PASS: TestFiltre/futur (0.00s)
+    --- PASS: TestFiltre/argument_absent (0.00s)
+    --- PASS: TestFiltre/voisin (0.00s)
+    --- PASS: TestFiltre/ecriture_vide (0.00s)
+    --- PASS: TestFiltre/ecriture_echouee (0.00s)
+    --- PASS: TestFiltre/retour_absent (0.00s)
+    --- PASS: TestFiltre/autre_sonde (0.00s)
+    --- PASS: TestFiltre/politique_inconnue (0.00s)
+    --- PASS: TestFiltre/action_inconnue (0.00s)
+=== RUN   TestAlerte
+=== RUN   TestAlerte/livre
+=== RUN   TestAlerte/indisponible
+=== RUN   TestAlerte/non_autorise
+=== RUN   TestAlerte/mauvais_accuse
+=== RUN   TestAlerte/redirection
+=== RUN   TestAlerte/sans_secret
+=== RUN   TestAlerte/essai_local
+=== RUN   TestAlerte/destination
+--- PASS: TestAlerte (0.06s)
+    --- PASS: TestAlerte/livre (0.00s)
+    --- PASS: TestAlerte/indisponible (0.00s)
+    --- PASS: TestAlerte/non_autorise (0.00s)
+    --- PASS: TestAlerte/mauvais_accuse (0.00s)
+    --- PASS: TestAlerte/redirection (0.00s)
+    --- PASS: TestAlerte/sans_secret (0.05s)
+    --- PASS: TestAlerte/essai_local (0.00s)
+    --- PASS: TestAlerte/destination (0.00s)
+=== RUN   TestReseau
+=== RUN   TestReseau/deux_sens
+=== RUN   TestReseau/sortie_libre
+=== RUN   TestReseau/autorisation_entree
+=== RUN   TestReseau/autorisation_sortie
+=== RUN   TestReseau/mauvais_selecteur
+=== RUN   TestReseau/label_absent
+--- PASS: TestReseau (0.00s)
+    --- PASS: TestReseau/deux_sens (0.00s)
+    --- PASS: TestReseau/sortie_libre (0.00s)
+    --- PASS: TestReseau/autorisation_entree (0.00s)
+    --- PASS: TestReseau/autorisation_sortie (0.00s)
+    --- PASS: TestReseau/mauvais_selecteur (0.00s)
+    --- PASS: TestReseau/label_absent (0.00s)
+=== RUN   TestPreuve
+=== RUN   TestPreuve/valide
+=== RUN   TestPreuve/autre_uid
+=== RUN   TestPreuve/autre_evenement
+=== RUN   TestPreuve/date_anterieure
+=== RUN   TestPreuve/journal_absent
+=== RUN   TestPreuve/alteration
+=== RUN   TestPreuve/non_ecrasement
+=== RUN   TestPreuve/uid_obligatoire
+--- PASS: TestPreuve (0.02s)
+    --- PASS: TestPreuve/valide (0.00s)
+    --- PASS: TestPreuve/autre_uid (0.00s)
+    --- PASS: TestPreuve/autre_evenement (0.00s)
+    --- PASS: TestPreuve/date_anterieure (0.00s)
+    --- PASS: TestPreuve/journal_absent (0.00s)
+    --- PASS: TestPreuve/alteration (0.00s)
+    --- PASS: TestPreuve/non_ecrasement (0.01s)
+    --- PASS: TestPreuve/uid_obligatoire (0.00s)
+=== RUN   TestR6
+=== RUN   TestR6/lot
+=== RUN   TestR6/doublon
+=== RUN   TestR6/lecture_signalee
+=== RUN   TestR6/manquant
+=== RUN   TestR6/contenu_modifie
+=== RUN   TestR6/lot_incomplet
+=== RUN   TestR6/hors_fenetre
+--- PASS: TestR6 (0.05s)
+    --- PASS: TestR6/lot (0.01s)
+    --- PASS: TestR6/doublon (0.01s)
+    --- PASS: TestR6/lecture_signalee (0.01s)
+    --- PASS: TestR6/manquant (0.01s)
+    --- PASS: TestR6/contenu_modifie (0.01s)
+    --- PASS: TestR6/lot_incomplet (0.01s)
+    --- PASS: TestR6/hors_fenetre (0.01s)
+=== RUN   TestDossiers
+=== RUN   TestDossiers/n1
+OK n1 : 5 controles, 1 evenement(s) Tetragon
+=== RUN   TestDossiers/n2
+OK n2 : 3 controles, 1 evenement(s) Tetragon
+=== RUN   TestDossiers/n3
+OK n3 : 4 controles, 1 evenement(s) Tetragon
+=== RUN   TestDossiers/n4
+OK n4 : 5 controles, 1 evenement(s) Tetragon
+=== RUN   TestDossiers/r6
+OK r6 : 3 controles, 15 evenement(s) Tetragon
+=== RUN   TestDossiers/journal_tronque
+--- PASS: TestDossiers (0.12s)
+    --- PASS: TestDossiers/n1 (0.02s)
+    --- PASS: TestDossiers/n2 (0.01s)
+    --- PASS: TestDossiers/n3 (0.02s)
+    --- PASS: TestDossiers/n4 (0.03s)
+    --- PASS: TestDossiers/r6 (0.02s)
+    --- PASS: TestDossiers/journal_tronque (0.03s)
+PASS
+ok  	projet.local/remediation/e3	0.285s
+=== RUN   TestEntreesRefusees
+=== RUN   TestEntreesRefusees/sans_commande
+=== RUN   TestEntreesRefusees/mode_inconnu
+=== RUN   TestEntreesRefusees/lecture_non_prevue
+=== RUN   TestEntreesRefusees/ip_invalide
+--- PASS: TestEntreesRefusees (0.03s)
+    --- PASS: TestEntreesRefusees/sans_commande (0.01s)
+    --- PASS: TestEntreesRefusees/mode_inconnu (0.01s)
+    --- PASS: TestEntreesRefusees/lecture_non_prevue (0.01s)
+    --- PASS: TestEntreesRefusees/ip_invalide (0.01s)
+PASS
+ok  	projet.local/remediation/e3/cmd/temoin	0.050s

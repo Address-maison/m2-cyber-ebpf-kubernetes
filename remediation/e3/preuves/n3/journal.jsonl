@@ -1,0 +1,5 @@
+{"Heure":"2026-12-27T17:51:31.238663418Z","Nom":"Avant isolement","Attendu":"200/200/200","Observe":"200/200/200"}
+{"Heure":"2026-12-27T17:51:34.204825645Z","Nom":"Ecriture cible","Attendu":"13","Observe":"13"}
+{"Heure":"2026-12-27T17:51:34.185701167Z","Politique":"e3-ecriture","Action":"KPROBE_ACTION_POST","Fonction":"vfs_write","Programme":"/service","Chemin":"/tmp/e3-s6.lab/application.conf","UID":"054ecd4c-8a12-4dce-9c35-135bb208f1d1","Conteneur":"containerd://c885b1e4aaf0a622ee803cf050529e8117e67ce4dde5a8a4242352710519bb37","Octets":13}
+{"Heure":"2026-12-27T17:51:48.032208854Z","Nom":"Pendant isolement","Attendu":"expiration/expiration/200","Observe":"expiration/expiration/200"}
+{"Heure":"2026-12-27T17:51:57.136384402Z","Nom":"Apres levee","Attendu":"200/200/200","Observe":"200/200/200"}
