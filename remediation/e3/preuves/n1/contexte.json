@@ -1,0 +1,18 @@
+{
+  "niveau": 1,
+  "essai": true,
+  "identite": {
+    "pod": "e3-cible-8b797459c-8plsv",
+    "uid": "3d8531ef-c36a-4f3d-866d-40ceda4e67d3",
+    "conteneur": "containerd://831da3cdaa611a0a9e97a7bbfdb0fa1335677bfaf81048b48a95acead9e2213d",
+    "noeud": "semaine3-e3-worker",
+    "image": "sha256:eb4d371da65452ad4f6529618ddaf447e8afebed69b3fe12497cdfe85eaf9586"
+  },
+  "agent": "tetragon-4k7fq",
+  "contexte": "kind-securite-ebpf",
+  "politiques": {
+    "e3-ecriture": "TP_MODE_MONITOR_ONLY",
+    "e3-blocage": "TP_MODE_ENFORCE"
+  },
+  "date": "2026-12-27T17:16:13.573524+00:00"
+}

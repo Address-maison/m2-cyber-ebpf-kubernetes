@@ -1,0 +1,12 @@
+{
+  "heure": "2026-12-27T17:18:52.368762408Z",
+  "politique": "e3-ecriture",
+  "fonction": "vfs_write",
+  "action": "KPROBE_ACTION_POST",
+  "pod": "e3-cible-8b797459c-l4n7z",
+  "uid": "46cf1cca-22ef-4bab-a8ad-82e960045d98",
+  "namespace": "e3-remediation",
+  "programme": "/usr/local/bin/python",
+  "chemin": "/tmp/e3-s6.lab/application.conf",
+  "octets": 13
+}

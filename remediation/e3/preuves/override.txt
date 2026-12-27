@@ -1,0 +1,1 @@
+level=error msg="adding namespaced tracing policy failed" name=e3-override namespace=e3-remediation error="policy handler 'tracing' failed loading policy 'e3-override': override validation failed: override action not supported on syscalls, bpf_override_return helper not available"

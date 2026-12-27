@@ -1,0 +1,13 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: e3-quarantaine
+  namespace: e3-remediation
+spec:
+  podSelector:
+    matchLabels:
+      app: e3-cible
+      quarantaine: active
+  policyTypes: [Ingress, Egress]
+  ingress: []
+  egress: []
