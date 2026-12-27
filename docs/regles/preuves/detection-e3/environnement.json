@@ -4,7 +4,6 @@
   "application": "vuln-app-77bd59b77d-jgvqt",
   "temoin": "temoin-regles-e3",
   "tetragon": "tetragon-4k7fq",
-  "falco": "comparaison-e3-falco-nzfqj",
   "version": "CLI version: v1.8.0",
   "politiques": [
     {
@@ -52,12 +51,5 @@
         "sys_execve"
       ]
     }
-  ],
-  "demarrage_falco": [
-    "Sat Dec 26 09:45:49 2026: Falco version: 0.45.2 (x86_64)",
-    "Sat Dec 26 09:45:49 2026:    /etc/falco/falco.yaml | schema validation: ok",
-    "Sat Dec 26 09:45:49 2026:    /etc/falco/rules.d/comparaison-binta.yaml | schema validation: ok",
-    "Sat Dec 26 09:45:49 2026:    /etc/falco/rules.d/detection-conteneurs.yaml | schema validation: ok",
-    "Sat Dec 26 09:45:49 2026: Opening 'syscall' source with modern BPF probe."
   ]
 }

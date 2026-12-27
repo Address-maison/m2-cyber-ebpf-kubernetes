@@ -12,7 +12,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 POLICIES = sorted((ROOT / "tetragon/policies").glob("scenario-[1-6]-*.yaml"))
-NAMES = {next(x.split(": ", 1)[1] for x in p.read_text().splitlines() if x.startswith("  name: ")):
+NAMES = {next(x.split(": ", 1)[1] for x in p.read_text(encoding="utf-8").splitlines() if x.startswith("  name: ")):
          "R" + p.name.split("-")[1] for p in POLICIES}
 NS = "demo"
 POD = "temoin-regles-e3"
@@ -73,17 +73,6 @@ def filtrer_tetra(event):
                 fonction=k["function_name"], cible=target, retour=k.get("return"))
 
 
-def filtrer_falco(event):
-    rule = event.get("rule", "")
-    if not rule.startswith("E3 R"):
-        return
-    f = event["output_fields"]
-    return dict(time=event["time"], regle=rule.split()[1], rule=rule,
-                namespace=f.get("k8s.ns.name"), pod=f.get("k8s.pod.name"),
-                image=f.get("container.image.repository"), processus=f.get("proc.exepath"),
-                parent=f.get("proc.pname"), cible=f.get("fd.name", f.get("proc.exepath")))
-
-
 def analyser(actions, traces):
     require(len(actions) == 33 and len({a["id"] for a in actions}) == 33, "Lot incomplet")
     par_id = {a["id"]: a for a in actions}
@@ -96,32 +85,31 @@ def analyser(actions, traces):
             require(hashlib.sha256(ref).hexdigest() == v["sha256"], "Empreinte invalide")
         require(par_id[f"{tour}-http"]["resultat"]["statut"] == 200, "HTTP indisponible")
     scores = []
-    for moteur, events in traces.items():
-        seen = {n: set() for n in NAMES.values()}
-        for e in events:
-            t = stamp(e["time"])
-            slots = [a for a in actions if a["debut_ns"] - DELTA <= t <= a["fin_ns"] + DELTA]
-            require(len(slots) == 1, "Alerte hors intervalle ou ambiguë")
-            a = slots[0]
-            require(e["namespace"] == NS and e["pod"] == a["pod"], "Contexte incohérent")
-            require(e.get("essai", a["id"]) == a["id"], "Attribution incohérente")
-            e["essai"] = a["id"]
-            if e["regle"] == a["signal"] == "R5":
-                require(e["cible"] == "/usr/bin/" + a["id"].split("-")[1], "Chemin R5 incohérent")
-            if e["regle"] == a["signal"] == "R6":
-                require(e["cible"] == a["resultat"]["chemin"], "Chemin R6 incohérent")
-                if moteur == "Tetragon":
-                    require(int(e["retour"]["long_arg"]) == a["resultat"]["octets"], "Écriture incomplète")
-            seen[e["regle"]].add(a["id"])
-        for n, ids in sorted(seen.items()):
-            attendus = {a["id"] for a in actions if a["signal"] == n}
-            tp = len(ids & attendus)
-            fp = len(ids - attendus)
-            neg = len(actions) - len(attendus)
-            scores.append(dict(moteur=moteur, regle=n, positifs=len(attendus), detectes=tp,
-                               manques=len(attendus)-tp, temoins=neg, faux_positifs=fp,
-                               taux_signal_pct=round(tp*100/len(attendus), 2) if attendus else "ND",
-                               taux_fp_pct=round(fp*100/neg, 2)))
+    seen = {n: set() for n in NAMES.values()}
+    for e in traces:
+        require(NAMES.get(e["policy_name"]) == e["regle"], "Politique incohérente")
+        t = stamp(e["time"])
+        slots = [a for a in actions if a["debut_ns"] - DELTA <= t <= a["fin_ns"] + DELTA]
+        require(len(slots) == 1, "Alerte hors intervalle ou ambiguë")
+        a = slots[0]
+        require(e["namespace"] == NS and e["pod"] == a["pod"], "Contexte incohérent")
+        require(e.get("essai", a["id"]) == a["id"], "Attribution incohérente")
+        e["essai"] = a["id"]
+        if e["regle"] == a["signal"] == "R5":
+            require(e["cible"] == "/usr/bin/" + a["id"].split("-")[1], "Chemin R5 incohérent")
+        if e["regle"] == a["signal"] == "R6":
+            require(e["cible"] == a["resultat"]["chemin"], "Chemin R6 incohérent")
+            require(int(e["retour"]["long_arg"]) == a["resultat"]["octets"], "Écriture incomplète")
+        seen[e["regle"]].add(a["id"])
+    for n, ids in sorted(seen.items()):
+        attendus = {a["id"] for a in actions if a["signal"] == n}
+        tp = len(ids & attendus)
+        fp = len(ids - attendus)
+        neg = len(actions) - len(attendus)
+        scores.append(dict(moteur="Tetragon", regle=n, positifs=len(attendus), detectes=tp,
+                           manques=len(attendus)-tp, temoins=neg, faux_positifs=fp,
+                           taux_signal_pct=round(tp*100/len(attendus), 2) if attendus else "ND",
+                           taux_fp_pct=round(fp*100/neg, 2)))
     return scores
 
 
@@ -132,7 +120,6 @@ def capturer(folder):
     node = test["spec"]["nodeName"]
     app = unique(objects(NS, "app=vuln-app"), node)["metadata"]["name"]
     tg = unique(objects("kube-system", "app.kubernetes.io/name=tetragon"), node)["metadata"]["name"]
-    falco = unique(objects("falco", "app.kubernetes.io/instance=comparaison-e3"), node)["metadata"]["name"]
     spec = test["spec"]
     require(test["metadata"]["name"] == POD and spec["securityContext"]["runAsUser"] == 10001
             and not spec["containers"][0]["securityContext"].get("privileged")
@@ -140,14 +127,14 @@ def capturer(folder):
     base = ["-n", "kube-system", "exec", tg, "-c", "tetragon", "--", "tetra"]
     etat = json.loads(kub(*base, "tracingpolicy", "list", "-o", "json"))["policies"]
     chargees = [p for p in etat if p["namespace"] == NS and p["name"] in NAMES]
-    require(len(chargees) == 6 and all(p["enabled"] and p["mode"] == "TP_MODE_MONITOR_ONLY"
+    require(len(chargees) == 6 and all(p.get("hook_statuses") and p["enabled"] and p["mode"] == "TP_MODE_MONITOR_ONLY"
             and all(h["state"] == "STATUS_LOADED" for h in p["hook_statuses"]) for p in chargees),
             "Les six politiques doivent être actives en observation")
     print("6 politiques Tetragon actives, observation seule", flush=True)
-    env = dict(contexte=CTX, noeud=node, application=app, temoin=POD, tetragon=tg, falco=falco,
+    env = dict(contexte=CTX, noeud=node, application=app, temoin=POD, tetragon=tg,
                version=kub(*base, "version"), politiques=[dict(nom=p["name"], mode=p["mode"],
                sondes=[h["hook_description"] for h in p["hook_statuses"]]) for p in chargees])
-    source = Path(__file__).with_name("activite.py").read_text()
+    source = Path(__file__).with_name("activite.py").read_text(encoding="utf-8")
     actions = []
     with tempfile.TemporaryFile(mode="w+t", encoding="utf-8") as flux:
         proc = sp.Popen(["kubectl", "--context", CTX, *base, "getevents", "-o", "json",
@@ -166,23 +153,16 @@ def capturer(folder):
             proc.wait(timeout=10)
         flux.seek(0)
         evts = rows(flux.read())
-    journal = kub("-n", "falco", "logs", falco, "-c", "falco")
-    env["demarrage_falco"] = [s for s in journal.splitlines() if any(
-        tag in s for tag in ("Falco version:", "schema validation: ok", "Opening 'syscall'"))]
-    require(any("modern BPF" in s for s in env["demarrage_falco"]), "Sonde Falco non vérifiée")
     require(len(actions) == 33, "Lot incomplet")
-    traces = {}
-    for nom, donnees, filtre in [("Tetragon", evts, filtrer_tetra), ("Falco", rows(journal), filtrer_falco)]:
-        traces[nom] = [e for x in donnees if (e := filtre(x)) and e["namespace"] == NS
-                       and e["pod"] in (POD, app) and actions[0]["debut_ns"] - DELTA <=
-                       stamp(e["time"]) <= actions[-1]["fin_ns"] + DELTA]
-        require(traces[nom], "Aucun événement pour " + nom + ", vérifier la collecte")
+    traces = [e for x in evts if (e := filtrer_tetra(x)) and e["namespace"] == NS
+              and e["pod"] in (POD, app) and actions[0]["debut_ns"] - DELTA <=
+              stamp(e["time"]) <= actions[-1]["fin_ns"] + DELTA]
+    require(traces, "Aucun événement Tetragon, vérifier la collecte")
     scores = analyser(actions, traces)
     folder.mkdir(parents=True, exist_ok=False)
     (folder / "environnement.json").write_text(json.dumps(env, ensure_ascii=False, indent=2) + "\n")
     save(folder, "actions.jsonl", actions)
-    for moteur, data in traces.items():
-        save(folder, moteur.lower() + ".jsonl", data)
+    save(folder, "tetragon.jsonl", traces)
     with (folder / "resultats.csv").open("w", newline="") as out:
         w = csv.DictWriter(out, fieldnames=scores[0], lineterminator="\n")
         w.writeheader()
@@ -191,8 +171,8 @@ def capturer(folder):
 
 
 def relire(folder):
-    data = {n: rows((folder / (n.lower() + ".jsonl")).read_text()) for n in ("Tetragon", "Falco")}
-    scores = analyser(rows((folder / "actions.jsonl").read_text()), data)
+    data = rows((folder / "tetragon.jsonl").read_text(encoding="utf-8"))
+    scores = analyser(rows((folder / "actions.jsonl").read_text(encoding="utf-8")), data)
     with (folder / "resultats.csv").open() as f:
         require(list(csv.DictReader(f)) == [{k: str(v) for k, v in x.items()} for x in scores],
                 "CSV différent du résultat recalculé")

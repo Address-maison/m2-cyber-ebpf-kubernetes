@@ -16,10 +16,9 @@ for nom, n in sorted(compte.items()):
     print(f"{n:2}  {nom}")
 
 print("\nPremier passage E3 - heures UTC et cible")
-for outil in ["tetragon", "falco"]:
-    with (preuves / "detection-e3" / (outil + ".jsonl")).open() as fichier:
-        for ligne in fichier:
-            e = json.loads(ligne)
-            if e["essai"].startswith("1-"):
-                octets = (e.get("retour") or {}).get("long_arg", "")
-                print(f"{outil:9} {e['time'][11:23]} {e['regle']} {e['cible']} {octets}".rstrip())
+with (preuves / "detection-e3/tetragon.jsonl").open(encoding="utf-8") as fichier:
+    for ligne in fichier:
+        e = json.loads(ligne)
+        if e["essai"].startswith("1-"):
+            octets = (e.get("retour") or {}).get("long_arg", "")
+            print(f"Tetragon  {e['time'][11:23]} {e['regle']} {e['cible']} {octets}".rstrip())
