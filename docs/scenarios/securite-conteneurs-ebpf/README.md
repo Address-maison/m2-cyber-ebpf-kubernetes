@@ -1,19 +1,21 @@
 # Sécurité des conteneurs Kubernetes avec eBPF
 
-**Habib (E3)** — Laboratoire, contrôles d’isolation et intégrité des fichiers.
+**Scénarios 5 et 6** — Contrôles d’isolation et intégrité des fichiers.
 
-Je suis parti de la branche `feat/scenarios-attaque` de Binta au commit `477f74c`. Les fiches gardent la structure des premiers scénarios du groupe. Les vérifications datent des 23 et 24 décembre 2026.
+Les scénarios 5 et 6 prolongent les premiers scénarios de `feat/scenarios-attaque`. Le commit `477f74c` constitue le point de référence de la relecture. Les vérifications datent des 23 et 24 décembre 2026.
+
+Les [fiches des scénarios](../) et les [preuves](../preuves/) suivent la numérotation commune. Le scénario 5 documente un contrôle préventif et une simulation de refus, sans tentative d’évasion réelle. Le scénario 6 vérifie la modification et la restauration d’un fichier témoin. Les deux libellés de l’application dans la preuve d’admission ont été anonymisés. Les décisions du serveur, les valeurs et les horodatages restent inchangés.
 
 | Rôle d’E3 | Résultat et pièce à consulter | Suite prévue par le groupe |
 |---|---|---|
-| Relire les scénarios 3 et 4 de Binta | [Note de relecture](relecture-s3-s4.md) · S3 sans fiche et preuve vide, S4 relu avec des réserves | Binta complète les pièces manquantes de S3 et examine la réserve sur S4 |
-| Préparer le scénario 5 | [Fiche et limites](../scenario-5-controle-des-privileges.md) · 4 refus à l’admission puis 4 erreurs de permission sur des objets fictifs dans un pod distinct | Relecture par Astou |
-| Préparer le scénario 6 | [Modification de configuration](../scenario-6-modification-configuration.md) · fichier témoin modifié, restauré puis supprimé | Relecture par Binta |
-| Installer les agents à des moments distincts | [Tetragon](../preuves/environnement-kubernetes-tetragon.txt), [Falco](../preuves/verification-falco.txt) et [retour à Tetragon](../preuves/retablissement-tetragon.txt) · deux agents prêts à chaque étape | Binta peut reproduire l’installation avec le guide ci-dessous |
+| Relire les scénarios 3 et 4 | [Note de relecture](relecture-s3-s4.md) · S3 sans fiche et preuve vide, S4 relu avec des réserves | Compléter les pièces manquantes de S3 et examiner la réserve sur S4 |
+| Préparer le scénario 5 | [Fiche et limites](../scenario-5-controle-des-privileges.md) · 4 refus à l’admission puis 4 erreurs de permission sur des objets fictifs dans un pod distinct | Relecture prévue par E1 |
+| Préparer le scénario 6 | [Modification de configuration](../scenario-6-modification-configuration.md) · fichier témoin modifié, restauré puis supprimé | Relecture prévue par E2 |
+| Installer les agents à des moments distincts | [Tetragon](../preuves/environnement-kubernetes-tetragon.txt), [Falco](../preuves/verification-falco.txt) et [retour à Tetragon](../preuves/retablissement-tetragon.txt) · deux agents prêts à chaque étape | Procédure de reproduction ci-dessous |
 
-## 1. Ce que j’ai repris du laboratoire d’Astou
+## 1. Configuration du laboratoire de référence
 
-J’ai repris [sa configuration kind](../../../infra/kind-config.yaml) et [son déploiement Flask](../../../infra/app/vuln-app.yaml) dans un cluster local distinct. Le [journal d’Astou](../../lab-setup.md) explique le choix d’un seul worker en plus du nœud de contrôle sous WSL2. La maquette initiale en prévoyait deux. Le laboratoire de reproduction porte le nom `securite-ebpf`. Les journaux conservent les noms du cluster et des nœuds relevés pendant les essais.
+Le cluster local reproduit la [configuration kind](../../../infra/kind-config.yaml) et le [déploiement Flask](../../../infra/app/vuln-app.yaml) du projet. Le [journal d’installation](../../lab-setup.md) explique le choix d’un seul worker en plus du nœud de contrôle sous WSL2. La maquette initiale en prévoyait deux. Le laboratoire de reproduction porte le nom `securite-ebpf`. Les journaux conservent les noms du cluster et des nœuds relevés pendant les essais.
 
 | Composant | Version ou observation sur le poste E3 |
 |---|---|
@@ -48,7 +50,7 @@ kubectl apply -f infra/app/vuln-app.yaml
 kubectl rollout status -n demo deployment/vuln-app --timeout=150s
 ```
 
-J’ai utilisé des archives Helm locales. Les équivalents ci-dessous sélectionnent les mêmes versions dans les dépôts Helm. Garder le fichier KUBECONFIG hors du dépôt.
+L’installation repose sur des archives Helm locales. Les équivalents ci-dessous sélectionnent les mêmes versions dans les dépôts Helm. Garder le fichier KUBECONFIG hors du dépôt.
 
 ```bash
 helm repo add cilium https://helm.cilium.io/
@@ -137,9 +139,9 @@ kubectl -n demo get pod,svc
 
 [L’état final du laboratoire](../preuves/retablissement-tetragon.txt) montre deux agents Tetragon disponibles et une réplique de l’application prête.
 
-## 5. Vérifier la configuration de supervision d’Astou
+## 5. Vérifier la configuration de supervision
 
-J’ai comparé la [version installée par Astou](../../monitoring-helm.txt) et [ses valeurs](../../../monitoring/values.yaml) au rendu Helm local de la même version. Pour reproduire cette vérification sans installer la pile, examiner le flux suivant en local.
+La vérification compare la [version installée](../../monitoring-helm.txt) et les [paramètres de supervision](../../../monitoring/values.yaml) au rendu Helm local de la même version. Pour reproduire cette vérification sans installer la pile, examiner le flux suivant en local.
 
 ```bash
 helm template monitoring prometheus-community/kube-prometheus-stack \
@@ -151,6 +153,6 @@ Le [contrôle local](../preuves/rendu-helm-prometheus-grafana.txt) a porté sur 
 
 ## 6. Points à vérifier en équipe
 
-- Astou peut vérifier les quatre refus à l’admission et l’absence de pod enregistré dans `controle-s5`. Pour le second essai, elle peut rapprocher les messages EACCES des processus Python et vérifier la suppression du namespace `simulation-s5`.
-- Binta peut comparer la première et la dernière empreinte de S6, vérifier le changement intermédiaire et identifier le pod de bruit. La reproduction indépendante du laboratoire reste à sa charge.
-- La relecture de S3 reste ouverte. Aucune relecture par Astou ou Binta n’est présumée acquise.
+- Vérifier les quatre refus à l’admission et l’absence de pod enregistré dans `controle-s5`. Pour le second essai, rapprocher les messages EACCES des processus Python et vérifier la suppression du namespace `simulation-s5`.
+- Comparer la première et la dernière empreinte de S6, vérifier le changement intermédiaire et identifier le pod de bruit. Une reproduction indépendante reste à réaliser.
+- La relecture de S3 reste ouverte. La validation croisée des scénarios 5 et 6 reste à confirmer.

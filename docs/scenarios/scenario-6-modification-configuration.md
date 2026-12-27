@@ -1,13 +1,13 @@
 # Scénario 6 — Modification réversible d’un fichier de configuration
 
-- **Responsable** — Habib (E3)
-- **Relectrice prévue** — Binta (E2)
+- **Responsabilité** — E3
+- **Relecture prévue** — E2
 - **Référence MITRE ATT&CK** — [T1565.001, Stored Data Manipulation](https://attack.mitre.org/techniques/T1565/001/), par analogie avec l’altération de données stockées sous Linux. MITRE ne classe pas cette sous-technique dans la plateforme Containers.
-- **Cible** — conteneur du déploiement `vuln-app`, namespace `demo`, image d’Astou `vuln-app:0.1`.
+- **Cible** — conteneur du déploiement `vuln-app`, namespace `demo`, image `vuln-app:0.1`.
 
 ## Objectif
 
-Montrer la différence entre le lancement d’un programme d’écriture et la preuve d’un changement de contenu. J’ai choisi de modifier une configuration parmi les deux options du scénario. L’essai utilise un fichier fictif `application.conf` créé dans un répertoire temporaire unique. Il laisse intacts le code Flask, les binaires et la configuration système.
+Montrer la différence entre le lancement d’un programme d’écriture et la preuve d’un changement de contenu. Le cas retenu porte sur une modification de configuration. L’essai utilise un fichier fictif `application.conf` créé dans un répertoire temporaire unique. Il laisse intacts le code Flask, les binaires et la configuration système.
 
 ## Commandes exécutées
 

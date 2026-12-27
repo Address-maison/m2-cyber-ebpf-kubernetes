@@ -1,13 +1,13 @@
 # Scénario 5 — Risque d’évasion du conteneur
 
-- **Responsable** — Habib (E3)
-- **Relectrice prévue** — Astou (E1)
+- **Responsabilité** — E3
+- **Relecture prévue** — E1
 - **Référence MITRE ATT&CK** — [T1611, Escape to Host](https://attack.mitre.org/techniques/T1611/), objectif de menace associé à l’étude.
 - **Périmètre** — contrôle à l’admission, puis simulation d’un échec dans un pod non privilégié du laboratoire Kubernetes.
 
 ## Objectif
 
-Distinguer un refus avant le démarrage d’un pod d’un refus de permission pendant son exécution. Le premier essai utilise le namespace `controle-s5`. Le second utilise un autre namespace temporaire, `simulation-s5`, et des objets fictifs. L’application d’Astou reste dans `demo`.
+Distinguer un refus avant le démarrage d’un pod d’un refus de permission pendant son exécution. Le premier essai utilise le namespace `controle-s5`. Le second utilise un autre namespace temporaire, `simulation-s5`, et des objets fictifs. L’application de démonstration reste dans `demo`.
 
 **Résultat du 23 décembre 2026 à 23 h 04 UTC.** Le témoin conforme a été accepté en simulation, les quatre demandes non conformes ont été refusées et aucun pod témoin n’a été créé. L’exercice évalue l’admission Kubernetes. Aucune tentative d’évasion à l’exécution n’a été réalisée.
 
@@ -46,7 +46,7 @@ Après les cinq demandes, le script a vérifié que la liste des pods témoins �
 
 ## 2. Simulation d’une tentative qui échoue dans un pod
 
-Le 24 décembre 2026, j’ai lancé un [pod temporaire non privilégié](securite-conteneurs-ebpf/pod-simulation-s5.yaml) dans le namespace `simulation-s5`. Il utilise Python dans l’image locale d’Astou, sans démarrer le service Flask. Le processus s’exécute sous l’UID 10001, sans capacité Linux supplémentaire, sans jeton de compte de service et sans volume de l’hôte. Le programme utilise un volume temporaire en mémoire.
+Le 24 décembre 2026, le second essai a utilisé un [pod temporaire non privilégié](securite-conteneurs-ebpf/pod-simulation-s5.yaml) dans le namespace `simulation-s5`. Il utilise Python dans l’image locale de l’application, sans démarrer le service Flask. Le processus s’exécute sous l’UID 10001, sans capacité Linux supplémentaire, sans jeton de compte de service et sans volume de l’hôte. Le programme utilise un volume temporaire en mémoire.
 
 ### Reproduction dans le laboratoire
 

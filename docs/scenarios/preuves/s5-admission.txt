@@ -1,7 +1,7 @@
 2026-12-23T23:04:43+00:00 kind-semaine3-e3
 Pod prêt au départ, demo/vuln-app-77bd59b77d-jgvqt
-Cible d'Astou, mode privilégié demandé : False
-Cible d'Astou, volume hostPath déclaré : False
+Application de démonstration, mode privilégié demandé : False
+Application de démonstration, volume hostPath déclaré : False
 Partage des processus de l’hôte demandé : False
 Point de montage nommé docker.sock déclaré : False
 Namespace de contrôle : controle-s5 | profil restricted:v1.32 | dry-run serveur

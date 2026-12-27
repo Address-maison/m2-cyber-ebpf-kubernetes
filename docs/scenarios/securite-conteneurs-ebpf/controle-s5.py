@@ -76,9 +76,9 @@ def main():
     avant = cible()
     template = avant["spec"]
     print("Pod prêt au départ, demo/" + avant["metadata"]["name"])
-    print("Cible d'Astou, mode privilégié demandé :",
+    print("Application de démonstration, mode privilégié demandé :",
           any(c.get("securityContext", {}).get("privileged", False) for c in template["containers"]))
-    print("Cible d'Astou, volume hostPath déclaré :",
+    print("Application de démonstration, volume hostPath déclaré :",
           any("hostPath" in v for v in template.get("volumes", [])))
     print("Partage des processus de l’hôte demandé :", template.get("hostPID", False))
     print("Point de montage nommé docker.sock déclaré :",
