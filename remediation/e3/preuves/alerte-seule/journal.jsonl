@@ -1,4 +1,0 @@
-{"date": "2026-12-27T17:18:51.758865+00:00", "etape": "ecoute Tetragon N1", "uid": "46cf1cca-22ef-4bab-a8ad-82e960045d98"}
-{"date": "2026-12-27T17:18:52.485911+00:00", "etape": "evenement e3-ecriture", "evenement": {"heure": "2026-12-27T17:18:52.368762408Z", "politique": "e3-ecriture", "fonction": "vfs_write", "action": "KPROBE_ACTION_POST", "pod": "e3-cible-8b797459c-l4n7z", "uid": "46cf1cca-22ef-4bab-a8ad-82e960045d98", "namespace": "e3-remediation", "programme": "/usr/local/bin/python", "chemin": "/tmp/e3-s6.lab/application.conf", "octets": 13}}
-{"date": "2026-12-27T17:18:53.177959+00:00", "etape": "webhook local HTTP 200, message verifie", "externe": false}
-{"date": "2026-12-27T17:18:53.185735+00:00", "etape": "fin N1"}

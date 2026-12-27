@@ -1,6 +1,11 @@
 *.json text eol=lf
 *.jsonl text eol=lf
-*.py text eol=lf
+*.go text eol=lf
 *.yaml text eol=lf
 *.sh text eol=lf
 *.txt text eol=lf
+*.sha256 text eol=lf
+*.md text eol=lf
+*.docx binary
+Dockerfile text eol=lf
+go.mod text eol=lf

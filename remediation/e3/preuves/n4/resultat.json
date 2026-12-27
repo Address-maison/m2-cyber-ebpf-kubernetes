@@ -1,0 +1,74 @@
+{
+  "Mode": "n4",
+  "Essai": true,
+  "Debut": "2026-12-27T17:52:06.687716017Z",
+  "Fin": "2026-12-27T17:52:23.005338469Z",
+  "Lab": {
+    "Agent": "tetragon-4k7fq",
+    "Ref": {
+      "Nom": "e3-cible-6f49677fb6-dxzpx",
+      "UID": "054ecd4c-8a12-4dce-9c35-135bb208f1d1",
+      "Conteneur": "containerd://c885b1e4aaf0a622ee803cf050529e8117e67ce4dde5a8a4242352710519bb37",
+      "Image": "sha256:1c79e74514d14fed666606ff567f6e4cae1541d6c7505164560f4b8a03faece1",
+      "Noeud": "semaine3-e3-worker",
+      "IP": "10.244.1.11"
+    },
+    "Modes": {
+      "e3-ecriture": "TP_MODE_MONITOR_ONLY"
+    }
+  },
+  "Signaux": [
+    {
+      "Heure": "2026-12-27T17:52:09.611413627Z",
+      "Politique": "e3-ecriture",
+      "Action": "KPROBE_ACTION_POST",
+      "Fonction": "vfs_write",
+      "Programme": "/service",
+      "Chemin": "/tmp/e3-s6.lab/application.conf",
+      "UID": "054ecd4c-8a12-4dce-9c35-135bb208f1d1",
+      "Conteneur": "containerd://c885b1e4aaf0a622ee803cf050529e8117e67ce4dde5a8a4242352710519bb37",
+      "Octets": 13
+    }
+  ],
+  "Cas": [
+    {
+      "Heure": "2026-12-27T17:52:09.635959257Z",
+      "Nom": "Ecriture cible",
+      "Attendu": "13",
+      "Observe": "13"
+    },
+    {
+      "Heure": "2026-12-27T17:52:13.654515864Z",
+      "Nom": "Preuve avant suppression",
+      "Attendu": "SHA-256 OK",
+      "Observe": "SHA-256 OK"
+    },
+    {
+      "Heure": "2026-12-27T17:52:14.312969181Z",
+      "Nom": "Suppression conditionnee a UID",
+      "Attendu": "acceptee",
+      "Observe": "acceptee"
+    },
+    {
+      "Heure": "2026-12-27T17:52:17.682447129Z",
+      "Nom": "Pod pret, meme image",
+      "Attendu": "UID renouvele",
+      "Observe": "UID renouvele"
+    },
+    {
+      "Heure": "2026-12-27T17:52:22.949550465Z",
+      "Nom": "Service retabli",
+      "Attendu": "200/200/200",
+      "Observe": "200/200/200"
+    }
+  ],
+  "Nouvelle": {
+    "Nom": "e3-cible-6f49677fb6-tzk5m",
+    "UID": "4f9e88a6-eacf-4539-96c1-359d8d07d866",
+    "Conteneur": "containerd://579f41c7a8c16035488b259a665fdec80604d9908dfce9a5cdb7adf8ed1bbc96",
+    "Image": "sha256:1c79e74514d14fed666606ff567f6e4cae1541d6c7505164560f4b8a03faece1",
+    "Noeud": "semaine3-e3-worker",
+    "IP": "10.244.1.13"
+  },
+  "Empreinte": "bb7d2113ad0fcb82b1335ec4a54892eae41551505f457dbc9f4364f7f3ef8ef0"
+}

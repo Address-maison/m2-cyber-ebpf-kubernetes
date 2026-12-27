@@ -1,0 +1,23 @@
+{
+  "Capture": "2026-12-27T17:52:12.046906222Z",
+  "Identite": {
+    "Nom": "e3-cible-6f49677fb6-dxzpx",
+    "UID": "054ecd4c-8a12-4dce-9c35-135bb208f1d1",
+    "Conteneur": "containerd://c885b1e4aaf0a622ee803cf050529e8117e67ce4dde5a8a4242352710519bb37",
+    "Image": "sha256:1c79e74514d14fed666606ff567f6e4cae1541d6c7505164560f4b8a03faece1",
+    "Noeud": "semaine3-e3-worker",
+    "IP": "10.244.1.11"
+  },
+  "Evenement": {
+    "Heure": "2026-12-27T17:52:09.611413627Z",
+    "Politique": "e3-ecriture",
+    "Action": "KPROBE_ACTION_POST",
+    "Fonction": "vfs_write",
+    "Programme": "/service",
+    "Chemin": "/tmp/e3-s6.lab/application.conf",
+    "UID": "054ecd4c-8a12-4dce-9c35-135bb208f1d1",
+    "Conteneur": "containerd://c885b1e4aaf0a622ee803cf050529e8117e67ce4dde5a8a4242352710519bb37",
+    "Octets": 13
+  },
+  "LogFiltre": "Service E3 pret"
+}

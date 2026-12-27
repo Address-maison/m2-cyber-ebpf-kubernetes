@@ -1,5 +1,4 @@
-{"date": "2026-12-27T17:16:21.266801+00:00", "etape": "ecoute Tetragon N2", "uid": "3d8531ef-c36a-4f3d-866d-40ceda4e67d3"}
-{"date": "2026-12-27T17:16:22.405661+00:00", "etape": "evenement e3-blocage", "evenement": {"heure": "2026-12-27T17:16:22.372960410Z", "politique": "e3-blocage", "fonction": "__x64_sys_openat", "action": "KPROBE_ACTION_SIGKILL", "pod": "e3-cible-8b797459c-8plsv", "uid": "3d8531ef-c36a-4f3d-866d-40ceda4e67d3", "namespace": "e3-remediation", "programme": "/usr/bin/cat", "chemin": "/tmp/e3-blocage.txt", "octets": null}}
-{"date": "2026-12-27T17:16:23.012048+00:00", "etape": "Sigkill confirme par Tetragon", "action": "KPROBE_ACTION_SIGKILL"}
-{"date": "2026-12-27T17:16:23.042000+00:00", "etape": "cible : 0 puis -9, temoin : 0 puis 0"}
-{"date": "2026-12-27T17:16:23.044872+00:00", "etape": "fin N2"}
+{"Heure":"2026-12-27T17:51:02.545109749Z","Nom":"Lectures e3-temoin","Attendu":"0/0/0","Observe":"0/0/0"}
+{"Heure":"2026-12-27T17:51:04.430159464Z","Nom":"Lectures e3-cible-6f49677fb6-dxzpx","Attendu":"0/-9/0","Observe":"0/-9/0"}
+{"Heure":"2026-12-27T17:51:04.311236327Z","Politique":"e3-blocage","Action":"KPROBE_ACTION_SIGKILL","Fonction":"__x64_sys_openat","Programme":"/lecteur","Chemin":"/tmp/e3-blocage.txt","UID":"054ecd4c-8a12-4dce-9c35-135bb208f1d1","Conteneur":"containerd://c885b1e4aaf0a622ee803cf050529e8117e67ce4dde5a8a4242352710519bb37","Octets":0}
+{"Heure":"2026-12-27T17:51:11.138536399Z","Nom":"Service cible et temoin","Attendu":"200/200/200","Observe":"200/200/200"}

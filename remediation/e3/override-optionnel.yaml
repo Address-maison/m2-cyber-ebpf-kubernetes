@@ -17,7 +17,7 @@ spec:
       selectors:
         - matchBinaries:
             - operator: In
-              values: ["/usr/bin/cat"]
+              values: ["/lecteur"]
           matchArgs:
             - index: 1
               operator: Equal

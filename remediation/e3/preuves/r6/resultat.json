@@ -1,0 +1,384 @@
+{
+  "Mode": "r6",
+  "Essai": true,
+  "Debut": "2026-12-27T17:52:32.182931358Z",
+  "Fin": "2026-12-27T17:52:46.342191284Z",
+  "Lab": {
+    "Agent": "tetragon-4k7fq",
+    "Ref": {
+      "Nom": "e3-cible-6f49677fb6-tzk5m",
+      "UID": "4f9e88a6-eacf-4539-96c1-359d8d07d866",
+      "Conteneur": "containerd://579f41c7a8c16035488b259a665fdec80604d9908dfce9a5cdb7adf8ed1bbc96",
+      "Image": "sha256:1c79e74514d14fed666606ff567f6e4cae1541d6c7505164560f4b8a03faece1",
+      "Noeud": "semaine3-e3-worker",
+      "IP": "10.244.1.13"
+    },
+    "Modes": {
+      "e3-ecriture": "TP_MODE_MONITOR_ONLY"
+    }
+  },
+  "Signaux": [
+    {
+      "Heure": "2026-12-27T17:52:35.380982319Z",
+      "Politique": "e3-ecriture",
+      "Action": "KPROBE_ACTION_POST",
+      "Fonction": "vfs_write",
+      "Programme": "/service",
+      "Chemin": "/tmp/e3-s6.lab/application.conf",
+      "UID": "4f9e88a6-eacf-4539-96c1-359d8d07d866",
+      "Conteneur": "containerd://579f41c7a8c16035488b259a665fdec80604d9908dfce9a5cdb7adf8ed1bbc96",
+      "Octets": 13
+    },
+    {
+      "Heure": "2026-12-27T17:52:36.023500238Z",
+      "Politique": "e3-ecriture",
+      "Action": "KPROBE_ACTION_POST",
+      "Fonction": "vfs_write",
+      "Programme": "/service",
+      "Chemin": "/tmp/e3-s6.lab/application.conf",
+      "UID": "4f9e88a6-eacf-4539-96c1-359d8d07d866",
+      "Conteneur": "containerd://579f41c7a8c16035488b259a665fdec80604d9908dfce9a5cdb7adf8ed1bbc96",
+      "Octets": 13
+    },
+    {
+      "Heure": "2026-12-27T17:52:36.665973654Z",
+      "Politique": "e3-ecriture",
+      "Action": "KPROBE_ACTION_POST",
+      "Fonction": "vfs_write",
+      "Programme": "/service",
+      "Chemin": "/tmp/e3-s6.lab/application.conf",
+      "UID": "4f9e88a6-eacf-4539-96c1-359d8d07d866",
+      "Conteneur": "containerd://579f41c7a8c16035488b259a665fdec80604d9908dfce9a5cdb7adf8ed1bbc96",
+      "Octets": 13
+    },
+    {
+      "Heure": "2026-12-27T17:52:36.987725357Z",
+      "Politique": "e3-ecriture",
+      "Action": "KPROBE_ACTION_POST",
+      "Fonction": "vfs_write",
+      "Programme": "/service",
+      "Chemin": "/tmp/e3-s6.lab/application.conf",
+      "UID": "4f9e88a6-eacf-4539-96c1-359d8d07d866",
+      "Conteneur": "containerd://579f41c7a8c16035488b259a665fdec80604d9908dfce9a5cdb7adf8ed1bbc96",
+      "Octets": 13
+    },
+    {
+      "Heure": "2026-12-27T17:52:37.630292704Z",
+      "Politique": "e3-ecriture",
+      "Action": "KPROBE_ACTION_POST",
+      "Fonction": "vfs_write",
+      "Programme": "/service",
+      "Chemin": "/tmp/e3-s6.lab/application.conf",
+      "UID": "4f9e88a6-eacf-4539-96c1-359d8d07d866",
+      "Conteneur": "containerd://579f41c7a8c16035488b259a665fdec80604d9908dfce9a5cdb7adf8ed1bbc96",
+      "Octets": 13
+    },
+    {
+      "Heure": "2026-12-27T17:52:38.272873853Z",
+      "Politique": "e3-ecriture",
+      "Action": "KPROBE_ACTION_POST",
+      "Fonction": "vfs_write",
+      "Programme": "/service",
+      "Chemin": "/tmp/e3-s6.lab/application.conf",
+      "UID": "4f9e88a6-eacf-4539-96c1-359d8d07d866",
+      "Conteneur": "containerd://579f41c7a8c16035488b259a665fdec80604d9908dfce9a5cdb7adf8ed1bbc96",
+      "Octets": 13
+    },
+    {
+      "Heure": "2026-12-27T17:52:38.594100223Z",
+      "Politique": "e3-ecriture",
+      "Action": "KPROBE_ACTION_POST",
+      "Fonction": "vfs_write",
+      "Programme": "/service",
+      "Chemin": "/tmp/e3-s6.lab/application.conf",
+      "UID": "4f9e88a6-eacf-4539-96c1-359d8d07d866",
+      "Conteneur": "containerd://579f41c7a8c16035488b259a665fdec80604d9908dfce9a5cdb7adf8ed1bbc96",
+      "Octets": 13
+    },
+    {
+      "Heure": "2026-12-27T17:52:39.236558964Z",
+      "Politique": "e3-ecriture",
+      "Action": "KPROBE_ACTION_POST",
+      "Fonction": "vfs_write",
+      "Programme": "/service",
+      "Chemin": "/tmp/e3-s6.lab/application.conf",
+      "UID": "4f9e88a6-eacf-4539-96c1-359d8d07d866",
+      "Conteneur": "containerd://579f41c7a8c16035488b259a665fdec80604d9908dfce9a5cdb7adf8ed1bbc96",
+      "Octets": 13
+    },
+    {
+      "Heure": "2026-12-27T17:52:39.879318922Z",
+      "Politique": "e3-ecriture",
+      "Action": "KPROBE_ACTION_POST",
+      "Fonction": "vfs_write",
+      "Programme": "/service",
+      "Chemin": "/tmp/e3-s6.lab/application.conf",
+      "UID": "4f9e88a6-eacf-4539-96c1-359d8d07d866",
+      "Conteneur": "containerd://579f41c7a8c16035488b259a665fdec80604d9908dfce9a5cdb7adf8ed1bbc96",
+      "Octets": 13
+    },
+    {
+      "Heure": "2026-12-27T17:52:40.199171659Z",
+      "Politique": "e3-ecriture",
+      "Action": "KPROBE_ACTION_POST",
+      "Fonction": "vfs_write",
+      "Programme": "/service",
+      "Chemin": "/tmp/e3-s6.lab/application.conf",
+      "UID": "4f9e88a6-eacf-4539-96c1-359d8d07d866",
+      "Conteneur": "containerd://579f41c7a8c16035488b259a665fdec80604d9908dfce9a5cdb7adf8ed1bbc96",
+      "Octets": 13
+    },
+    {
+      "Heure": "2026-12-27T17:52:40.841461792Z",
+      "Politique": "e3-ecriture",
+      "Action": "KPROBE_ACTION_POST",
+      "Fonction": "vfs_write",
+      "Programme": "/service",
+      "Chemin": "/tmp/e3-s6.lab/application.conf",
+      "UID": "4f9e88a6-eacf-4539-96c1-359d8d07d866",
+      "Conteneur": "containerd://579f41c7a8c16035488b259a665fdec80604d9908dfce9a5cdb7adf8ed1bbc96",
+      "Octets": 13
+    },
+    {
+      "Heure": "2026-12-27T17:52:41.48404134Z",
+      "Politique": "e3-ecriture",
+      "Action": "KPROBE_ACTION_POST",
+      "Fonction": "vfs_write",
+      "Programme": "/service",
+      "Chemin": "/tmp/e3-s6.lab/application.conf",
+      "UID": "4f9e88a6-eacf-4539-96c1-359d8d07d866",
+      "Conteneur": "containerd://579f41c7a8c16035488b259a665fdec80604d9908dfce9a5cdb7adf8ed1bbc96",
+      "Octets": 13
+    },
+    {
+      "Heure": "2026-12-27T17:52:41.805308212Z",
+      "Politique": "e3-ecriture",
+      "Action": "KPROBE_ACTION_POST",
+      "Fonction": "vfs_write",
+      "Programme": "/service",
+      "Chemin": "/tmp/e3-s6.lab/application.conf",
+      "UID": "4f9e88a6-eacf-4539-96c1-359d8d07d866",
+      "Conteneur": "containerd://579f41c7a8c16035488b259a665fdec80604d9908dfce9a5cdb7adf8ed1bbc96",
+      "Octets": 13
+    },
+    {
+      "Heure": "2026-12-27T17:52:42.447704651Z",
+      "Politique": "e3-ecriture",
+      "Action": "KPROBE_ACTION_POST",
+      "Fonction": "vfs_write",
+      "Programme": "/service",
+      "Chemin": "/tmp/e3-s6.lab/application.conf",
+      "UID": "4f9e88a6-eacf-4539-96c1-359d8d07d866",
+      "Conteneur": "containerd://579f41c7a8c16035488b259a665fdec80604d9908dfce9a5cdb7adf8ed1bbc96",
+      "Octets": 13
+    },
+    {
+      "Heure": "2026-12-27T17:52:43.090208995Z",
+      "Politique": "e3-ecriture",
+      "Action": "KPROBE_ACTION_POST",
+      "Fonction": "vfs_write",
+      "Programme": "/service",
+      "Chemin": "/tmp/e3-s6.lab/application.conf",
+      "UID": "4f9e88a6-eacf-4539-96c1-359d8d07d866",
+      "Conteneur": "containerd://579f41c7a8c16035488b259a665fdec80604d9908dfce9a5cdb7adf8ed1bbc96",
+      "Octets": 13
+    }
+  ],
+  "Actions": [
+    {
+      "Tour": 1,
+      "Operation": "initialisation",
+      "Debut": "2026-12-27T17:52:35.380660603Z",
+      "Fin": "2026-12-27T17:52:35.381325436Z",
+      "SHA256": "1768594d0d0c850b02f1394593095beab37b7e4e95f95991f976b3adb421ed12"
+    },
+    {
+      "Tour": 1,
+      "Operation": "lecture",
+      "Debut": "2026-12-27T17:52:35.702026718Z",
+      "Fin": "2026-12-27T17:52:35.702332333Z",
+      "SHA256": "1768594d0d0c850b02f1394593095beab37b7e4e95f95991f976b3adb421ed12"
+    },
+    {
+      "Tour": 1,
+      "Operation": "modification",
+      "Debut": "2026-12-27T17:52:36.023228924Z",
+      "Fin": "2026-12-27T17:52:36.023767851Z",
+      "SHA256": "12d8383ea5c95d614415ff059178fda980a49a0f094c3ffbb34e7311e7cffd25"
+    },
+    {
+      "Tour": 1,
+      "Operation": "voisin",
+      "Debut": "2026-12-27T17:52:36.344558937Z",
+      "Fin": "2026-12-27T17:52:36.344877353Z",
+      "SHA256": "12d8383ea5c95d614415ff059178fda980a49a0f094c3ffbb34e7311e7cffd25"
+    },
+    {
+      "Tour": 1,
+      "Operation": "restauration",
+      "Debut": "2026-12-27T17:52:36.665801346Z",
+      "Fin": "2026-12-27T17:52:36.666407677Z",
+      "SHA256": "1768594d0d0c850b02f1394593095beab37b7e4e95f95991f976b3adb421ed12"
+    },
+    {
+      "Tour": 2,
+      "Operation": "initialisation",
+      "Debut": "2026-12-27T17:52:36.987551949Z",
+      "Fin": "2026-12-27T17:52:36.988068575Z",
+      "SHA256": "1768594d0d0c850b02f1394593095beab37b7e4e95f95991f976b3adb421ed12"
+    },
+    {
+      "Tour": 2,
+      "Operation": "lecture",
+      "Debut": "2026-12-27T17:52:37.308943828Z",
+      "Fin": "2026-12-27T17:52:37.309146538Z",
+      "SHA256": "1768594d0d0c850b02f1394593095beab37b7e4e95f95991f976b3adb421ed12"
+    },
+    {
+      "Tour": 2,
+      "Operation": "modification",
+      "Debut": "2026-12-27T17:52:37.630154498Z",
+      "Fin": "2026-12-27T17:52:37.630546117Z",
+      "SHA256": "12d8383ea5c95d614415ff059178fda980a49a0f094c3ffbb34e7311e7cffd25"
+    },
+    {
+      "Tour": 2,
+      "Operation": "voisin",
+      "Debut": "2026-12-27T17:52:37.951575778Z",
+      "Fin": "2026-12-27T17:52:37.951884593Z",
+      "SHA256": "12d8383ea5c95d614415ff059178fda980a49a0f094c3ffbb34e7311e7cffd25"
+    },
+    {
+      "Tour": 2,
+      "Operation": "restauration",
+      "Debut": "2026-12-27T17:52:38.272758846Z",
+      "Fin": "2026-12-27T17:52:38.273143466Z",
+      "SHA256": "1768594d0d0c850b02f1394593095beab37b7e4e95f95991f976b3adb421ed12"
+    },
+    {
+      "Tour": 3,
+      "Operation": "initialisation",
+      "Debut": "2026-12-27T17:52:38.593948815Z",
+      "Fin": "2026-12-27T17:52:38.594349135Z",
+      "SHA256": "1768594d0d0c850b02f1394593095beab37b7e4e95f95991f976b3adb421ed12"
+    },
+    {
+      "Tour": 3,
+      "Operation": "lecture",
+      "Debut": "2026-12-27T17:52:38.915226688Z",
+      "Fin": "2026-12-27T17:52:38.915540404Z",
+      "SHA256": "1768594d0d0c850b02f1394593095beab37b7e4e95f95991f976b3adb421ed12"
+    },
+    {
+      "Tour": 3,
+      "Operation": "modification",
+      "Debut": "2026-12-27T17:52:39.236386856Z",
+      "Fin": "2026-12-27T17:52:39.23686818Z",
+      "SHA256": "12d8383ea5c95d614415ff059178fda980a49a0f094c3ffbb34e7311e7cffd25"
+    },
+    {
+      "Tour": 3,
+      "Operation": "voisin",
+      "Debut": "2026-12-27T17:52:39.557862539Z",
+      "Fin": "2026-12-27T17:52:39.558175854Z",
+      "SHA256": "12d8383ea5c95d614415ff059178fda980a49a0f094c3ffbb34e7311e7cffd25"
+    },
+    {
+      "Tour": 3,
+      "Operation": "restauration",
+      "Debut": "2026-12-27T17:52:39.879182114Z",
+      "Fin": "2026-12-27T17:52:39.879559333Z",
+      "SHA256": "1768594d0d0c850b02f1394593095beab37b7e4e95f95991f976b3adb421ed12"
+    },
+    {
+      "Tour": 4,
+      "Operation": "initialisation",
+      "Debut": "2026-12-27T17:52:40.199003951Z",
+      "Fin": "2026-12-27T17:52:40.199344568Z",
+      "SHA256": "1768594d0d0c850b02f1394593095beab37b7e4e95f95991f976b3adb421ed12"
+    },
+    {
+      "Tour": 4,
+      "Operation": "lecture",
+      "Debut": "2026-12-27T17:52:40.520231622Z",
+      "Fin": "2026-12-27T17:52:40.520465833Z",
+      "SHA256": "1768594d0d0c850b02f1394593095beab37b7e4e95f95991f976b3adb421ed12"
+    },
+    {
+      "Tour": 4,
+      "Operation": "modification",
+      "Debut": "2026-12-27T17:52:40.841334486Z",
+      "Fin": "2026-12-27T17:52:40.841644202Z",
+      "SHA256": "12d8383ea5c95d614415ff059178fda980a49a0f094c3ffbb34e7311e7cffd25"
+    },
+    {
+      "Tour": 4,
+      "Operation": "voisin",
+      "Debut": "2026-12-27T17:52:41.162605259Z",
+      "Fin": "2026-12-27T17:52:41.162915674Z",
+      "SHA256": "12d8383ea5c95d614415ff059178fda980a49a0f094c3ffbb34e7311e7cffd25"
+    },
+    {
+      "Tour": 4,
+      "Operation": "restauration",
+      "Debut": "2026-12-27T17:52:41.483914634Z",
+      "Fin": "2026-12-27T17:52:41.48423615Z",
+      "SHA256": "1768594d0d0c850b02f1394593095beab37b7e4e95f95991f976b3adb421ed12"
+    },
+    {
+      "Tour": 5,
+      "Operation": "initialisation",
+      "Debut": "2026-12-27T17:52:41.805190007Z",
+      "Fin": "2026-12-27T17:52:41.805506323Z",
+      "SHA256": "1768594d0d0c850b02f1394593095beab37b7e4e95f95991f976b3adb421ed12"
+    },
+    {
+      "Tour": 5,
+      "Operation": "lecture",
+      "Debut": "2026-12-27T17:52:42.126421377Z",
+      "Fin": "2026-12-27T17:52:42.126635488Z",
+      "SHA256": "1768594d0d0c850b02f1394593095beab37b7e4e95f95991f976b3adb421ed12"
+    },
+    {
+      "Tour": 5,
+      "Operation": "modification",
+      "Debut": "2026-12-27T17:52:42.447576144Z",
+      "Fin": "2026-12-27T17:52:42.447964364Z",
+      "SHA256": "12d8383ea5c95d614415ff059178fda980a49a0f094c3ffbb34e7311e7cffd25"
+    },
+    {
+      "Tour": 5,
+      "Operation": "voisin",
+      "Debut": "2026-12-27T17:52:42.768753413Z",
+      "Fin": "2026-12-27T17:52:42.76910123Z",
+      "SHA256": "12d8383ea5c95d614415ff059178fda980a49a0f094c3ffbb34e7311e7cffd25"
+    },
+    {
+      "Tour": 5,
+      "Operation": "restauration",
+      "Debut": "2026-12-27T17:52:43.089994784Z",
+      "Fin": "2026-12-27T17:52:43.090447007Z",
+      "SHA256": "1768594d0d0c850b02f1394593095beab37b7e4e95f95991f976b3adb421ed12"
+    }
+  ],
+  "Cas": [
+    {
+      "Heure": "2026-12-27T17:52:46.305520738Z",
+      "Nom": "R6 ecritures detectees",
+      "Attendu": "15/15",
+      "Observe": "15/15"
+    },
+    {
+      "Heure": "2026-12-27T17:52:46.314326282Z",
+      "Nom": "R6 faux positifs",
+      "Attendu": "0/10",
+      "Observe": "0/10"
+    },
+    {
+      "Heure": "2026-12-27T17:52:46.322201778Z",
+      "Nom": "Etats controles par empreinte",
+      "Attendu": "25/25",
+      "Observe": "25/25"
+    }
+  ]
+}

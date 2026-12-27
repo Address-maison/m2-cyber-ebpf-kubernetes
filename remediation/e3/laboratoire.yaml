@@ -26,26 +26,13 @@ spec:
           type: RuntimeDefault
       containers:
         - name: service
-          image: vuln-app:0.1
+          image: e3-temoin:1
           imagePullPolicy: Never
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
             capabilities:
               drop: ["ALL"]
-          command: ["python", "-IBu", "-c"]
-          args:
-            - |
-              import http.server
-              class Etat(http.server.BaseHTTPRequestHandler):
-                  def do_GET(self):
-                      self.send_response(200)
-                      self.end_headers()
-                      self.wfile.write(b"ok")
-                  def log_message(self, *args):
-                      pass
-              print("Service de test E3 prêt")
-              http.server.HTTPServer(("0.0.0.0", 8080), Etat).serve_forever()
           resources:
             limits:
               cpu: 250m
@@ -83,26 +70,13 @@ spec:
       type: RuntimeDefault
   containers:
     - name: service
-      image: vuln-app:0.1
+      image: e3-temoin:1
       imagePullPolicy: Never
       securityContext:
         allowPrivilegeEscalation: false
         readOnlyRootFilesystem: true
         capabilities:
           drop: ["ALL"]
-      command: ["python", "-IBu", "-c"]
-      args:
-        - |
-          import http.server
-          class Etat(http.server.BaseHTTPRequestHandler):
-              def do_GET(self):
-                  self.send_response(200)
-                  self.end_headers()
-                  self.wfile.write(b"ok")
-              def log_message(self, *args):
-                  pass
-          print("Service de test E3 prêt")
-          http.server.HTTPServer(("0.0.0.0", 8080), Etat).serve_forever()
       resources:
         limits:
           cpu: 250m
