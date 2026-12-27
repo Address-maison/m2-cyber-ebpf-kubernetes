@@ -19,7 +19,7 @@ for path in sorted(glob.glob(os.path.join(RAW, "*.json"))):
     if len(parts) != 3 or not parts[2].startswith("run"):
         continue
     config, run = parts[1], int(parts[2][3:])
-    if config == "test":
+    if config == "test" or config.startswith("exec-"):
         continue
     try:
         with open(path) as f:

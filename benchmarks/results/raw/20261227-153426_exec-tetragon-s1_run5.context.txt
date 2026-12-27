@@ -1,0 +1,19 @@
+date=20261227-153426 config=exec-tetragon-s1 run=5
+Mem:           5.8Gi       3.5Gi       156Mi        22Mi       2.1Gi       2.0Gi
+--- etat du cluster ---
+apiserver readyz : ok
+restarts kube-system (pod, nombre) :
+  coredns-559f6c778d-4qnx7 17
+  coredns-559f6c778d-wwnfr 24
+  etcd-ebpf-lab-control-plane 0
+  kindnet-m9mwf 5
+  kindnet-rv5j6 5
+  kube-apiserver-ebpf-lab-control-plane 5
+  kube-controller-manager-ebpf-lab-control-plane 123
+  kube-proxy-4rlfv 5
+  kube-proxy-84vpw 5
+  kube-scheduler-ebpf-lab-control-plane 111
+  tetragon-9rgtr 1
+  tetragon-operator-d87d9b554-rff4c 0
+  tetragon-rhdrs 0
+charge : 3.71 5.59 4.88

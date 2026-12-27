@@ -1,0 +1,30 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: exec-load
+  namespace: demo
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 900
+  template:
+    spec:
+      restartPolicy: Never
+      nodeName: ebpf-lab-worker
+      containers:
+        - name: exec-load
+          image: alpine:3.20
+          command: ["sh", "-c"]
+          args:
+            - |
+              for w in 1 2; do
+                (timeout 60 sh -c 'while :; do /bin/true; echo; done' | wc -l > /tmp/n$w) &
+              done
+              wait
+              echo "RESULT_EXECS=`cat /tmp/n1 /tmp/n2 | awk '{s+=$1} END{print s}'`"
+          resources:
+            requests:
+              cpu: 500m
+              memory: 64Mi
+            limits:
+              cpu: "1"
+              memory: 128Mi
