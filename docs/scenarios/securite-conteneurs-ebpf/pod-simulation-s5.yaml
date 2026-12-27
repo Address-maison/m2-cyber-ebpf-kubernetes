@@ -1,0 +1,48 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: exercice-s5
+  namespace: simulation-s5
+  labels:
+    app: exercice-s5
+spec:
+  restartPolicy: Never
+  activeDeadlineSeconds: 240
+  terminationGracePeriodSeconds: 2
+  enableServiceLinks: false
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    fsGroup: 10001
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: simulation
+      image: vuln-app:0.1
+      imagePullPolicy: Never
+      command: ["/usr/local/bin/python", "-I", "-B", "-c", "import time; time.sleep(210)"]
+      resources:
+        limits:
+          cpu: 250m
+          memory: 96Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: ["ALL"]
+      volumeMounts:
+        - name: programme
+          mountPath: /exercice
+          readOnly: true
+        - name: temporaire
+          mountPath: /tmp
+  volumes:
+    - name: programme
+      configMap:
+        name: simulateur
+    - name: temporaire
+      emptyDir:
+        medium: Memory
+        sizeLimit: 4Mi

@@ -1,0 +1,55 @@
+=== Essai 1 ===
+2026-12-24T12:30:46Z
+Contexte kind-semaine3-e3
+namespace/simulation-s5 created
+namespace/simulation-s5 labeled
+configmap/simulateur created
+pod/exercice-s5 created
+pod/exercice-s5 condition met
+Nœud semaine3-e3-worker | agent tetragon-4k7fq
+Health Status: running
+2026-12-24T12:30:54.522+00:00 Début de la simulation S5 | UID 10001 | ressources fictives
+2026-12-24T12:30:54.716+00:00 temoin | lecture locale autorisée
+2026-12-24T12:30:54.918+00:00 privileges-simules | refus local EACCES (13)
+2026-12-24T12:30:55.117+00:00 mount-fictif | refus local EACCES (13)
+2026-12-24T12:30:55.318+00:00 nsenter-fictif | refus local EACCES (13)
+2026-12-24T12:30:55.522+00:00 socket-fictif | connexion témoin autorisée avant retrait des droits
+2026-12-24T12:30:55.522+00:00 socket-fictif | refus local EACCES (13)
+2026-12-24T12:30:55.588+00:00 Fin | 1 témoin de lecture réussi et 4 refus locaux attendus | aucune évasion
+--- Événements Tetragon filtrés sur /exercice/simulation-s5.py ---
+2026-12-24T12:30:54.330961492Z 🚀 process simulation-s5/exercice-s5 /usr/local/bin/python "-I -B /exercice/simulation-s5.py"
+2026-12-24T12:30:54.522436234Z 🚀 process simulation-s5/exercice-s5 /usr/local/bin/python "-I -B /exercice/simulation-s5.py temoin"
+2026-12-24T12:30:54.737175280Z 🚀 process simulation-s5/exercice-s5 /usr/local/bin/python "-I -B /exercice/simulation-s5.py privileges-simules"
+2026-12-24T12:30:54.952144427Z 🚀 process simulation-s5/exercice-s5 /usr/local/bin/python "-I -B /exercice/simulation-s5.py mount-fictif"
+2026-12-24T12:30:55.158951772Z 🚀 process simulation-s5/exercice-s5 /usr/local/bin/python "-I -B /exercice/simulation-s5.py nsenter-fictif"
+2026-12-24T12:30:55.373922518Z 🚀 process simulation-s5/exercice-s5 /usr/local/bin/python "-I -B /exercice/simulation-s5.py socket-fictif"
+2026-12-24T12:31:47Z
+namespace "simulation-s5" deleted
+
+=== Essai 2 ===
+2026-12-24T12:32:09Z
+Contexte kind-semaine3-e3
+namespace/simulation-s5 created
+namespace/simulation-s5 labeled
+configmap/simulateur created
+pod/exercice-s5 created
+pod/exercice-s5 condition met
+Nœud semaine3-e3-worker | agent tetragon-4k7fq
+Health Status: running
+2026-12-24T12:32:16.353+00:00 Début de la simulation S5 | UID 10001 | ressources fictives
+2026-12-24T12:32:16.553+00:00 temoin | lecture locale autorisée
+2026-12-24T12:32:16.758+00:00 privileges-simules | refus local EACCES (13)
+2026-12-24T12:32:17.011+00:00 mount-fictif | refus local EACCES (13)
+2026-12-24T12:32:17.241+00:00 nsenter-fictif | refus local EACCES (13)
+2026-12-24T12:32:17.364+00:00 socket-fictif | connexion témoin autorisée avant retrait des droits
+2026-12-24T12:32:17.364+00:00 socket-fictif | refus local EACCES (13)
+2026-12-24T12:32:17.469+00:00 Fin | 1 témoin de lecture réussi et 4 refus locaux attendus | aucune évasion
+--- Événements Tetragon filtrés sur /exercice/simulation-s5.py ---
+2026-12-24T12:32:16.203811154Z 🚀 process simulation-s5/exercice-s5 /usr/local/bin/python "-I -B /exercice/simulation-s5.py"
+2026-12-24T12:32:16.352825247Z 🚀 process simulation-s5/exercice-s5 /usr/local/bin/python "-I -B /exercice/simulation-s5.py temoin"
+2026-12-24T12:32:16.609846996Z 🚀 process simulation-s5/exercice-s5 /usr/local/bin/python "-I -B /exercice/simulation-s5.py privileges-simules"
+2026-12-24T12:32:16.874982607Z 🚀 process simulation-s5/exercice-s5 /usr/local/bin/python "-I -B /exercice/simulation-s5.py mount-fictif"
+2026-12-24T12:32:17.089903256Z 🚀 process simulation-s5/exercice-s5 /usr/local/bin/python "-I -B /exercice/simulation-s5.py nsenter-fictif"
+2026-12-24T12:32:17.254531339Z 🚀 process simulation-s5/exercice-s5 /usr/local/bin/python "-I -B /exercice/simulation-s5.py socket-fictif"
+2026-12-24T12:32:48Z
+namespace "simulation-s5" deleted

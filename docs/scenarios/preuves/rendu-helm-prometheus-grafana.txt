@@ -1,0 +1,9 @@
+2026-12-23T22:49:44Z
+appVersion: v0.95.2
+name: kube-prometheus-stack
+version: 93.9.0
+Objets rendus en mémoire : 94
+Prometheus monitoring-kube-prometheus-prometheus 2d {'limits': {'memory': '800Mi'}, 'requests': {'memory': '400Mi'}}
+Grafana monitoring-grafana {'limits': {'memory': '512Mi'}, 'requests': {'memory': '200Mi'}}
+Aucun objet Alertmanager ni DaemonSet node-exporter. Les PrometheusRule associées à node-exporter restent présentes.
+Contrôle du rendu uniquement, sans déploiement.
