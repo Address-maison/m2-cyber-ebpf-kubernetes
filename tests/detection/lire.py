@@ -11,7 +11,7 @@ for chemin in sorted(preuves.glob("r[1-4]-all-raw*.json")):
             contenu = json.loads(ligne).get("process_kprobe")
             if contenu:
                 compte[contenu["policy_name"]] += 1
-print("Traces de Binta - nombre de process_kprobe par politique")
+print("Traces de référence - nombre de process_kprobe par politique")
 for nom, n in sorted(compte.items()):
     print(f"{n:2}  {nom}")
 

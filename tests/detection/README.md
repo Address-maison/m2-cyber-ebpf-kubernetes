@@ -17,7 +17,7 @@ Les neuf tests vérifient notamment le dédoublonnage des alertes, le rattacheme
 
 ## Préparer une mesure sur un laboratoire dédié
 
-Le [laboratoire d’Astou](../../docs/lab-setup.md) fournit la configuration de kind et l’image Flask. Cette expérience utilise une instance locale isolée, un seul nœud de travail, le contexte `kind-securite-ebpf`, Tetragon 1.8.0 dans `kube-system` et le [déploiement Flask](../../infra/app/vuln-app.yaml) dans `demo`. L’image `vuln-app:0.1` doit être disponible sur le nœud. Garder l’application interne au cluster.
+Le [laboratoire de référence](../../docs/lab-setup.md) fournit la configuration de kind et l’image Flask. Cette expérience utilise une instance locale isolée, un seul nœud de travail, le contexte `kind-securite-ebpf`, Tetragon 1.8.0 dans `kube-system` et le [déploiement Flask](../../infra/app/vuln-app.yaml) dans `demo`. L’image `vuln-app:0.1` doit être disponible sur le nœud. Garder l’application interne au cluster.
 
 Employer un terminal Bash dédié avec le kubeconfig du laboratoire. Le bloc s’arrête si le contexte est différent ou si une politique existe déjà dans `demo`. Ne pas remplacer un agent partagé.
 
