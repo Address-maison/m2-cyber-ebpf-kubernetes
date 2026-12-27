@@ -1,0 +1,16 @@
+date=20261227-144104 config=baseline-s2 run=3
+Mem:           5.8Gi       2.5Gi       263Mi        23Mi       3.0Gi       3.0Gi
+--- etat du cluster ---
+apiserver readyz : ok
+restarts kube-system (pod, nombre) :
+  coredns-559f6c778d-4qnx7 17
+  coredns-559f6c778d-wwnfr 24
+  etcd-ebpf-lab-control-plane 0
+  kindnet-m9mwf 5
+  kindnet-rv5j6 5
+  kube-apiserver-ebpf-lab-control-plane 5
+  kube-controller-manager-ebpf-lab-control-plane 123
+  kube-proxy-4rlfv 5
+  kube-proxy-84vpw 5
+  kube-scheduler-ebpf-lab-control-plane 111
+charge : 2.38 2.52 2.54

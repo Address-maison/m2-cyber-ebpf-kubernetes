@@ -16,6 +16,7 @@ mkdir -p "$OUT_DIR"
   free -h | sed -n '2p'
 } > "$BASE.context.txt"
 
+bash benchmarks/scripts/precheck.sh >> "$BASE.context.txt" || { echo "Cluster non pret : essai annule"; exit 1; }
 kubectl delete job k6-web -n "$NS" --ignore-not-found
 kubectl create configmap k6-script -n "$NS" --from-file=benchmarks/k6/web-load.js --dry-run=client -o yaml | kubectl apply -f -
 kubectl apply -f benchmarks/k6/k6-job.yaml
