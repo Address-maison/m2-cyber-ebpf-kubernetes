@@ -1,0 +1,10 @@
+2026-12-23T22:47:09Z
+Cible demo/vuln-app-77bd59b77d-jgvqt
+Avant : 1768594d0d0c850b02f1394593095beab37b7e4e95f95991f976b3adb421ed12  /tmp/e3-s6.KwM6ux8C/application.conf
+couleur=bleu
+Après modification : 12d8383ea5c95d614415ff059178fda980a49a0f094c3ffbb34e7311e7cffd25  /tmp/e3-s6.KwM6ux8C/application.conf
+couleur=vert
+Après restauration : 1768594d0d0c850b02f1394593095beab37b7e4e95f95991f976b3adb421ed12  /tmp/e3-s6.KwM6ux8C/application.conf
+couleur=bleu
+Modification et restauration vérifiées. Répertoire témoin supprimé.
+2026-12-23T22:47:10Z

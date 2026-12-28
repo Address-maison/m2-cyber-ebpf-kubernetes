@@ -1,0 +1,17 @@
+2026-12-23T22:49:51Z
+kind-semaine3-e3
+NAME 	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART      	APP VERSION
+falco	falco    	1       	2026-12-23 23:48:44.547802564 +0100 CET	deployed	falco-9.2.2	0.45.2
+NAME    DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+falco   2         2         2       2            2           <none>          69s
+NAME          READY   STATUS    RESTARTS   AGE
+falco-mvj8f   1/1     Running   0          69s
+falco-sf4xn   1/1     Running   0          69s
+pod/falco-mvj8f
+Wed Dec 23 22:49:32 2026: Falco version: 0.45.2 (x86_64)
+Wed Dec 23 22:49:32 2026: Enabled event sources: syscall
+Wed Dec 23 22:49:32 2026: Opening 'syscall' source with modern BPF probe.
+pod/falco-sf4xn
+Wed Dec 23 22:49:33 2026: Falco version: 0.45.2 (x86_64)
+Wed Dec 23 22:49:33 2026: Enabled event sources: syscall
+Wed Dec 23 22:49:33 2026: Opening 'syscall' source with modern BPF probe.

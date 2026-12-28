@@ -1,0 +1,16 @@
+2026-12-23T22:47:06.921272125Z 🚀 process demo/vuln-app-77bd59b77d-jgvqt /usr/bin/ls /app/app.py
+2026-12-23T22:47:07.784836611Z 🚀 process demo/bruit-e3 /bin/event-generator "run ^helper\\.ExecLs$"
+2026-12-23T22:47:07.954715206Z 🚀 process demo/bruit-e3 /bin/ls
+2026-12-23T22:47:10.419840108Z 🚀 process demo/vuln-app-77bd59b77d-jgvqt /usr/bin/sh -es
+2026-12-23T22:47:10.426072808Z 🚀 process demo/vuln-app-77bd59b77d-jgvqt /usr/bin/mktemp "-d /tmp/e3-s6.XXXXXXXX"
+2026-12-23T22:47:10.434742664Z 🚀 process demo/vuln-app-77bd59b77d-jgvqt /usr/bin/tee /tmp/e3-s6.KwM6ux8C/application.conf
+2026-12-23T22:47:10.439238952Z 🚀 process demo/vuln-app-77bd59b77d-jgvqt /usr/bin/sha256sum /tmp/e3-s6.KwM6ux8C/application.conf
+2026-12-23T22:47:10.448604853Z 🚀 process demo/vuln-app-77bd59b77d-jgvqt /usr/bin/cat /tmp/e3-s6.KwM6ux8C/application.conf
+2026-12-23T22:47:10.453350358Z 🚀 process demo/vuln-app-77bd59b77d-jgvqt /usr/bin/tee /tmp/e3-s6.KwM6ux8C/application.conf
+2026-12-23T22:47:10.458066260Z 🚀 process demo/vuln-app-77bd59b77d-jgvqt /usr/bin/sha256sum /tmp/e3-s6.KwM6ux8C/application.conf
+2026-12-23T22:47:10.464763089Z 🚀 process demo/vuln-app-77bd59b77d-jgvqt /usr/bin/cat /tmp/e3-s6.KwM6ux8C/application.conf
+2026-12-23T22:47:10.469167572Z 🚀 process demo/vuln-app-77bd59b77d-jgvqt /usr/bin/tee /tmp/e3-s6.KwM6ux8C/application.conf
+2026-12-23T22:47:10.474447712Z 🚀 process demo/vuln-app-77bd59b77d-jgvqt /usr/bin/sha256sum /tmp/e3-s6.KwM6ux8C/application.conf
+2026-12-23T22:47:10.481014132Z 🚀 process demo/vuln-app-77bd59b77d-jgvqt /usr/bin/cat /tmp/e3-s6.KwM6ux8C/application.conf
+2026-12-23T22:47:10.485124995Z 🚀 process demo/vuln-app-77bd59b77d-jgvqt /usr/bin/rm "-- /tmp/e3-s6.KwM6ux8C/application.conf"
+2026-12-23T22:47:10.490086914Z 🚀 process demo/vuln-app-77bd59b77d-jgvqt /usr/bin/rmdir "-- /tmp/e3-s6.KwM6ux8C"
