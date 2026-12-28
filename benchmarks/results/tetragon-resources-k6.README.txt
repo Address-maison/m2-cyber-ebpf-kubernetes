@@ -1,0 +1,1 @@
+Valeurs recopiees de la sortie de tetragon-resources.py (donnees Prometheus non conservees).

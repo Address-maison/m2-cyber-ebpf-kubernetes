@@ -1,0 +1,13 @@
+config,essai,cpu_coeurs,memoire_mo
+tetragon-s1,0,0.0108,249
+tetragon-s1,1,0.0134,253
+tetragon-s1,2,0.0172,253
+tetragon-s1,3,0.0107,253
+tetragon-s1,4,0.0105,253
+tetragon-s1,5,0.0147,253
+tetragon-s2,0,0.0112,204
+tetragon-s2,1,0.0101,204
+tetragon-s2,2,0.0100,205
+tetragon-s2,3,0.0115,204
+tetragon-s2,4,0.0107,205
+tetragon-s2,5,0.0127,206
