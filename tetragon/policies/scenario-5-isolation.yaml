@@ -1,0 +1,41 @@
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicyNamespaced
+metadata:
+  name: detect-indices-evasion
+  namespace: demo
+spec:
+  kprobes:
+    # Signal de lancement, sans présumer du résultat ni des arguments.
+    - call: sys_execve
+      syscall: true
+      args:
+        - index: 0
+          type: string
+      selectors:
+        - matchArgs:
+            - index: 0
+              operator: Equal
+              values: ["/bin/mount", "/usr/bin/mount", "/bin/nsenter", "/usr/bin/nsenter"]
+    # Opérations à qualifier avec le code de retour.
+    - call: sys_mount
+      syscall: true
+      return: true
+      returnArg:
+        index: 0
+        type: int
+    - call: sys_setns
+      syscall: true
+      return: true
+      returnArg:
+        index: 0
+        type: int
+    - call: security_socket_connect
+      syscall: false
+      args:
+        - index: 1
+          type: sockaddr_un
+      selectors:
+        - matchArgs:
+            - index: 1
+              operator: Equal
+              values: ["/var/run/docker.sock", "/run/docker.sock"]

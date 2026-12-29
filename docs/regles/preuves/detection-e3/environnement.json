@@ -1,0 +1,55 @@
+{
+  "contexte": "kind-securite-ebpf",
+  "noeud": "semaine3-e3-worker",
+  "application": "vuln-app-77bd59b77d-jgvqt",
+  "temoin": "temoin-regles-e3",
+  "tetragon": "tetragon-4k7fq",
+  "version": "CLI version: v1.8.0",
+  "politiques": [
+    {
+      "nom": "detect-indices-evasion",
+      "mode": "TP_MODE_MONITOR_ONLY",
+      "sondes": [
+        "sys_execve",
+        "sys_mount",
+        "sys_setns",
+        "security_socket_connect"
+      ]
+    },
+    {
+      "nom": "detect-ecriture-configuration",
+      "mode": "TP_MODE_MONITOR_ONLY",
+      "sondes": [
+        "vfs_write"
+      ]
+    },
+    {
+      "nom": "detect-shell-interactif",
+      "mode": "TP_MODE_MONITOR_ONLY",
+      "sondes": [
+        "sys_execve"
+      ]
+    },
+    {
+      "nom": "detect-lecture-fichiers-sensibles",
+      "mode": "TP_MODE_MONITOR_ONLY",
+      "sondes": [
+        "sys_openat"
+      ]
+    },
+    {
+      "nom": "detect-reverse-shell",
+      "mode": "TP_MODE_MONITOR_ONLY",
+      "sondes": [
+        "tcp_connect"
+      ]
+    },
+    {
+      "nom": "detect-execution-tmp",
+      "mode": "TP_MODE_MONITOR_ONLY",
+      "sondes": [
+        "sys_execve"
+      ]
+    }
+  ]
+}

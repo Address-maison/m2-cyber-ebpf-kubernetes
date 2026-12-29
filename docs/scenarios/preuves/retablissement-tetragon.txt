@@ -1,0 +1,12 @@
+2026-12-23T22:52:43Z
+kind-semaine3-e3
+NAME    	NAMESPACE  	REVISION	UPDATED                                	STATUS  	CHART         	APP VERSION
+tetragon	kube-system	1       	2026-12-23 23:52:18.570532294 +0100 CET	deployed	tetragon-1.8.0	1.8.0
+NAME       DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+tetragon   2         2         2       2            2           <none>          25s
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/vuln-app-77bd59b77d-jgvqt   1/1     Running   0          6m36s
+
+NAME               TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
+service/vuln-app   ClusterIP   10.96.176.9   <none>        5000/TCP   6m36s
+Health Status: running
