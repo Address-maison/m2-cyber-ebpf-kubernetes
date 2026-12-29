@@ -1,0 +1,18 @@
+== 17:12:11 benchmarks/policies/scenario-1-shell-interactif.yaml : charge avant = 1.56
+charge max observee = 1.73
+charge apres retrait = 1.81
+== 17:17:07 benchmarks/policies/scenario-2-lecture-fichiers-sensibles.yaml : charge avant = 1.93
+charge max observee = 1.84
+charge apres retrait = 1.82
+== 17:19:38 benchmarks/policies/scenario-3-reverse-shell.yaml : charge avant = 1.82
+charge max observee = 4.67
+charge apres retrait = 3.42
+== 17:22:39 benchmarks/policies/scenario-4-telechargement-tmp.yaml : charge avant = 2.77
+charge max observee = 2.34
+charge apres retrait = 1.13
+== 17:25:12 benchmarks/policies/scenario-5-isolation.yaml : charge avant = 1.13
+charge max observee = 3.28
+charge apres retrait = 2.79
+== 17:28:52 benchmarks/policies/scenario-6-ecriture-configuration.yaml : charge avant = 1.37
+charge max observee = 2.13
+charge apres retrait = 2.55
