@@ -26,3 +26,8 @@ Un seul agent installé à la fois.
 - WSL2 partage ses ressources avec Windows : seules les comparaisons relatives comptent.
 - Le générateur de charge tourne sur la même machine que le cluster.
 - Les configurations sont mesurées à la suite : une dérive de la machine est possible.
+
+## Test cumulatif des règles de détection (29 décembre)
+- Chaque règle seule, sans charge : charge maximale de 1,7 à 4,7 sur 4 processeurs, aucune n'a déclenché la garde (seuil de 8).
+- En cumul (règles 1, 2, 6, 4, puis 5) : la charge reste sous 3,6 avec quatre règles, et dépasse 8 à l'ajout de la règle 5 (8,17). Les règles ont été retirées automatiquement par la garde.
+- Conséquence : le coût sous charge est mesuré avec les quatre règles qui tiennent ensemble (1, 2, 6 et 4). Les règles 3 et 5 ne sont pas mesurées en cumul.

@@ -1,0 +1,7 @@
+== 17:38:52 debut, charge = 1.86
+17:39:55 1 regle(s) actives, derniere : scenario-1-shell-interactif ; charge max = 1.73
+17:40:56 2 regle(s) actives, derniere : scenario-2-lecture-fichiers-sensibles ; charge max = 1.6
+17:41:58 3 regle(s) actives, derniere : scenario-6-ecriture-configuration ; charge max = 2.4
+17:43:00 4 regle(s) actives, derniere : scenario-4-telechargement-tmp ; charge max = 3.56
+regle 5 (scenario-5-isolation) : charge 8.17 > 8, arret
+regles retirees
