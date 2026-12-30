@@ -16,3 +16,31 @@ charge apres retrait = 2.79
 == 17:28:52 benchmarks/policies/scenario-6-ecriture-configuration.yaml : charge avant = 1.37
 charge max observee = 2.13
 charge apres retrait = 2.55
+== 15:43:03 benchmarks/policies/scenario-2-lecture-fichiers-sensibles.yaml : charge avant = 4.73
+charge max observee = 4.08
+ATTENTION : retirer la regle a la main
+charge apres retrait = 1.94
+== 15:45:34 benchmarks/policies/scenario-3-reverse-shell.yaml : charge avant = 1.94
+charge max observee = 3.26
+ATTENTION : retirer la regle a la main
+charge apres retrait = 3.34
+== 15:49:52 benchmarks/policies/scenario-4-telechargement-tmp.yaml : charge avant = 2.97
+charge max observee = 3.14
+ATTENTION : retirer la regle a la main
+charge apres retrait = 2.65
+== 15:52:23 benchmarks/policies/scenario-5-isolation.yaml : charge avant = 2.65
+charge max observee = 3.5
+ATTENTION : retirer la regle a la main
+charge apres retrait = 2.10
+== 15:58:31 benchmarks/policies/scenario-2-lecture-fichiers-sensibles.yaml : charge avant = 2.26
+charge max observee = 2.41
+charge apres retrait = 1.41
+== 16:01:03 benchmarks/policies/scenario-3-reverse-shell.yaml : charge avant = 1.41
+charge max observee = 1.64
+charge apres retrait = 1.54
+== 16:03:34 benchmarks/policies/scenario-4-telechargement-tmp.yaml : charge avant = 1.54
+charge max observee = 5.03
+charge apres retrait = 3.63
+== 16:06:20 benchmarks/policies/scenario-5-isolation.yaml : charge avant = 2.98
+charge max observee = 2.86
+charge apres retrait = 1.98
