@@ -1,0 +1,54 @@
+{
+  "Mode": "n2",
+  "Essai": true,
+  "Debut": "2026-12-30T22:24:12.429134976Z",
+  "Fin": "2026-12-30T22:24:20.736071336Z",
+  "Lab": {
+    "Agent": "tetragon-jmb8r",
+    "Ref": {
+      "Nom": "e3-cible-f54d967d-ntqx2",
+      "UID": "b9f481b1-0d7b-4650-86c4-535c955c4af9",
+      "Conteneur": "containerd://50e3004e274408bbb4285991e6465198825654b24be8b8803b9cf95913e18606",
+      "Image": "docker.io/library/import-2026-12-30@sha256:74d478d7ab672ac4d0fe79d5e08d5453ae45fa87a1c655a5c896b2a40fa5fd8c",
+      "Noeud": "securite-ebpf-control-plane",
+      "IP": "10.244.0.4"
+    },
+    "Modes": {
+      "e3-blocage": "TP_MODE_ENFORCE",
+      "e3-ecriture": "TP_MODE_MONITOR_ONLY"
+    }
+  },
+  "Signaux": [
+    {
+      "Heure": "2026-12-30T22:24:16.280406589Z",
+      "Politique": "e3-blocage",
+      "Action": "KPROBE_ACTION_SIGKILL",
+      "Fonction": "__x64_sys_openat",
+      "Programme": "/lecteur",
+      "Chemin": "/tmp/e3-blocage.txt",
+      "UID": "b9f481b1-0d7b-4650-86c4-535c955c4af9",
+      "Conteneur": "containerd://50e3004e274408bbb4285991e6465198825654b24be8b8803b9cf95913e18606",
+      "Octets": 0
+    }
+  ],
+  "Cas": [
+    {
+      "Heure": "2026-12-30T22:24:15.4042869Z",
+      "Nom": "Lectures e3-temoin",
+      "Attendu": "0/0/0",
+      "Observe": "0/0/0"
+    },
+    {
+      "Heure": "2026-12-30T22:24:16.488425263Z",
+      "Nom": "Lectures e3-cible-f54d967d-ntqx2",
+      "Attendu": "0/-9/0",
+      "Observe": "0/-9/0"
+    },
+    {
+      "Heure": "2026-12-30T22:24:20.69680824Z",
+      "Nom": "Service cible et temoin",
+      "Attendu": "200/200/200",
+      "Observe": "200/200/200"
+    }
+  ]
+}

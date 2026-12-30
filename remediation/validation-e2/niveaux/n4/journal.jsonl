@@ -1,0 +1,6 @@
+{"Heure":"2026-12-30T22:30:25.707495279Z","Nom":"Ecriture cible","Attendu":"13","Observe":"13"}
+{"Heure":"2026-12-30T22:30:25.675423683Z","Politique":"e3-ecriture","Action":"KPROBE_ACTION_POST","Fonction":"vfs_write","Programme":"/service","Chemin":"/tmp/e3-s6.lab/application.conf","UID":"b9f481b1-0d7b-4650-86c4-535c955c4af9","Conteneur":"containerd://50e3004e274408bbb4285991e6465198825654b24be8b8803b9cf95913e18606","Octets":13}
+{"Heure":"2026-12-30T22:30:27.089015331Z","Nom":"Preuve avant suppression","Attendu":"SHA-256 OK","Observe":"SHA-256 OK"}
+{"Heure":"2026-12-30T22:30:27.342889604Z","Nom":"Suppression conditionnee a UID","Attendu":"acceptee","Observe":"acceptee"}
+{"Heure":"2026-12-30T22:30:32.062801706Z","Nom":"Pod pret, meme image","Attendu":"UID renouvele","Observe":"UID renouvele"}
+{"Heure":"2026-12-30T22:30:34.807703325Z","Nom":"Service retabli","Attendu":"200/200/200","Observe":"200/200/200"}

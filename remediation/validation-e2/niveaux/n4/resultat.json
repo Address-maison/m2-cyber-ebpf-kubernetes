@@ -1,0 +1,74 @@
+{
+  "Mode": "n4",
+  "Essai": true,
+  "Debut": "2026-12-30T22:30:23.024154867Z",
+  "Fin": "2026-12-30T22:30:34.822996924Z",
+  "Lab": {
+    "Agent": "tetragon-jmb8r",
+    "Ref": {
+      "Nom": "e3-cible-f54d967d-ntqx2",
+      "UID": "b9f481b1-0d7b-4650-86c4-535c955c4af9",
+      "Conteneur": "containerd://50e3004e274408bbb4285991e6465198825654b24be8b8803b9cf95913e18606",
+      "Image": "docker.io/library/import-2026-12-30@sha256:74d478d7ab672ac4d0fe79d5e08d5453ae45fa87a1c655a5c896b2a40fa5fd8c",
+      "Noeud": "securite-ebpf-control-plane",
+      "IP": "10.244.0.4"
+    },
+    "Modes": {
+      "e3-ecriture": "TP_MODE_MONITOR_ONLY"
+    }
+  },
+  "Signaux": [
+    {
+      "Heure": "2026-12-30T22:30:25.675423683Z",
+      "Politique": "e3-ecriture",
+      "Action": "KPROBE_ACTION_POST",
+      "Fonction": "vfs_write",
+      "Programme": "/service",
+      "Chemin": "/tmp/e3-s6.lab/application.conf",
+      "UID": "b9f481b1-0d7b-4650-86c4-535c955c4af9",
+      "Conteneur": "containerd://50e3004e274408bbb4285991e6465198825654b24be8b8803b9cf95913e18606",
+      "Octets": 13
+    }
+  ],
+  "Cas": [
+    {
+      "Heure": "2026-12-30T22:30:25.707495279Z",
+      "Nom": "Ecriture cible",
+      "Attendu": "13",
+      "Observe": "13"
+    },
+    {
+      "Heure": "2026-12-30T22:30:27.089015331Z",
+      "Nom": "Preuve avant suppression",
+      "Attendu": "SHA-256 OK",
+      "Observe": "SHA-256 OK"
+    },
+    {
+      "Heure": "2026-12-30T22:30:27.342889604Z",
+      "Nom": "Suppression conditionnee a UID",
+      "Attendu": "acceptee",
+      "Observe": "acceptee"
+    },
+    {
+      "Heure": "2026-12-30T22:30:32.062801706Z",
+      "Nom": "Pod pret, meme image",
+      "Attendu": "UID renouvele",
+      "Observe": "UID renouvele"
+    },
+    {
+      "Heure": "2026-12-30T22:30:34.807703325Z",
+      "Nom": "Service retabli",
+      "Attendu": "200/200/200",
+      "Observe": "200/200/200"
+    }
+  ],
+  "Nouvelle": {
+    "Nom": "e3-cible-f54d967d-vt2n4",
+    "UID": "bc94348b-8f9f-441a-980c-880d50d90a11",
+    "Conteneur": "containerd://08cceafac193023a1fbc21fd46bb64b6d824d5b12e70f1e34323744663dfc07a",
+    "Image": "docker.io/library/import-2026-12-30@sha256:74d478d7ab672ac4d0fe79d5e08d5453ae45fa87a1c655a5c896b2a40fa5fd8c",
+    "Noeud": "securite-ebpf-control-plane",
+    "IP": "10.244.0.8"
+  },
+  "Empreinte": "711cecf591dc1066428c419ffeeb110acd36fc9afe9fed3794ba73577334cb4a"
+}
