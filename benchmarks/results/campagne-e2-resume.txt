@@ -1,0 +1,60 @@
+Moyenne +/- ecart-type, essai 0 (rodage) exclu
+
+== k6 / baseline-e2 (5 essais)
+  rate_target                             200 +/- 0
+  reqs                                1.2e+04 +/- 0.5477
+  reqs_per_s                              200 +/- 0.009129
+  failed_rate                               0 +/- 0
+  dropped_measure                           0 +/- 0
+  dropped_total                             0 +/- 0
+  lat_avg_ms                            1.246 +/- 0.07923
+  lat_med_ms                           0.7271 +/- 0.02528
+  lat_p95_ms                            3.641 +/- 0.3014
+  lat_p99_ms                            8.914 +/- 0.9165
+  lat_max_ms                            34.99 +/- 8.578
+
+== k6 / falco-e2 (5 essais)
+  rate_target                             200 +/- 0
+  reqs                                1.2e+04 +/- 3.578
+  reqs_per_s                              200 +/- 0.05963
+  failed_rate                               0 +/- 0
+  dropped_measure                         1.6 +/- 3.578
+  dropped_total                            38 +/- 84.97
+  lat_avg_ms                            1.797 +/- 0.5785
+  lat_med_ms                           0.7679 +/- 0.01179
+  lat_p95_ms                             5.69 +/- 1.086
+  lat_p99_ms                            20.76 +/- 17.3
+  lat_max_ms                            108.9 +/- 101.6
+  agent cpu_coeurs                     0.1681 +/- 0.004397
+  agent memoire_mo                      135.8 +/- 1.552
+
+== k6 / tetragon4r-e2 (5 essais)
+  rate_target                             200 +/- 0
+  reqs                                1.2e+04 +/- 0
+  reqs_per_s                              200 +/- 0
+  failed_rate                               0 +/- 0
+  dropped_measure                           0 +/- 0
+  dropped_total                             0 +/- 0
+  lat_avg_ms                            1.468 +/- 0.1986
+  lat_med_ms                           0.7804 +/- 0.01902
+  lat_p95_ms                            4.238 +/- 0.4114
+  lat_p99_ms                            11.43 +/- 2.51
+  lat_max_ms                            86.78 +/- 80.27
+  agent cpu_coeurs                    0.01436 +/- 0.002378
+  agent memoire_mo                      244.1 +/- 18.77
+
+== exec / baseline-e2 (5 essais)
+  execs                             3.165e+04 +/- 895.8
+  execs_per_s                           527.5 +/- 14.93
+
+== exec / falco-e2 (5 essais)
+  execs                             2.912e+04 +/- 968.1
+  execs_per_s                           485.2 +/- 16.14
+  agent cpu_coeurs                      0.301 +/- 0.01795
+  agent memoire_mo                      135.1 +/- 0.4037
+
+== exec / tetragon4r-e2 (5 essais)
+  execs                             3.012e+04 +/- 1698
+  execs_per_s                           501.9 +/- 28.3
+  agent cpu_coeurs                     0.8744 +/- 0.02727
+  agent memoire_mo                       1077 +/- 71.63

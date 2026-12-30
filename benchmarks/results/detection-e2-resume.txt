@@ -1,0 +1,19 @@
+Alertes recues sur 5 repetitions
+
+ATTAQUES (il faut une alerte)
+                            Tetragon     Falco   dont pod nomme
+1 shell interactif               5/5       5/5              0/5
+2 lecture /etc/shadow            5/5       5/5              5/5
+2 lecture token                  5/5       0/5              0/5
+3 reverse shell                  5/5       5/5              5/5
+4 programme dans /tmp            5/5       5/5              5/5
+4 fichier texte /tmp             5/5       0/5              0/5
+
+ACTIONS NORMALES (une alerte = fausse alerte)
+                            Tetragon     Falco   dont pod nomme
+1 depannage admin                5/5       5/5              0/5
+2 fichiers anodins               0/5       0/5              0/5
+3 connexion DNS                  0/5       0/5              0/5
+4 script installation            5/5       0/5              0/5
+
+(controle : 80 alertes Tetragon et 105 alertes Falco lues)
